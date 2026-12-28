@@ -1,0 +1,27 @@
+name: Check
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  manifest:
+    name: Manifest
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Regenerate manifest
+        run: |
+          python3 scripts/make_manifest.py
+          git diff --exit-code toolchains.json
+
+      - name: Check scripts
+        run: |
+          python3 -m py_compile scripts/*.py tests/*.py
+          shellcheck --severity=warning recipes/*/build.sh scripts/*.sh tests/*.sh

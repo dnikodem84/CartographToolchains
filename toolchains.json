@@ -1,0 +1,118 @@
+{
+  "format": 1,
+  "tools": [],
+  "sdks": [
+    {
+      "id": "gbdk",
+      "version": "4.6.0",
+      "channel": "stable",
+      "files": [
+        {
+          "platform": "darwin-arm64",
+          "url": "https://github.com/gbdk-2020/gbdk-2020/releases/download/4.6.0/gbdk-macos-arm64.tar.gz",
+          "size": 7960127,
+          "sha256": "36bf2b005d5a87c7c343e0ddafb42f53578bf22e52a78f17c4aa74b80e71bc8a",
+          "strip": 1
+        },
+        {
+          "platform": "darwin-x64",
+          "url": "https://github.com/gbdk-2020/gbdk-2020/releases/download/4.6.0/gbdk-macos.tar.gz",
+          "size": 7368438,
+          "sha256": "490748e5f100ae2421aef38196ac93c76c2af86efc81edf817bc4d0af725ad44",
+          "strip": 1
+        },
+        {
+          "platform": "linux-x64",
+          "url": "https://github.com/gbdk-2020/gbdk-2020/releases/download/4.6.0/gbdk-linux64.tar.gz",
+          "size": 7856169,
+          "sha256": "c033dac026b99c080f07c2a659eb25976f65ca114cb15d1570bbb23c99c27e35",
+          "strip": 1
+        },
+        {
+          "platform": "linux-arm64",
+          "url": "https://github.com/gbdk-2020/gbdk-2020/releases/download/4.6.0/gbdk-linux-arm64.tar.gz",
+          "size": 7765565,
+          "sha256": "003bdb93b4a46702ec04cb9758be5032431deab024dff5637171183a7cea6f5b",
+          "strip": 1
+        },
+        {
+          "platform": "win32-x64",
+          "url": "https://github.com/gbdk-2020/gbdk-2020/releases/download/4.6.0/gbdk-win64.zip",
+          "size": 9518228,
+          "sha256": "be247b674b81d990fdf50d1017c86c691833d80f539493b44c6b61af1ad21383",
+          "strip": 1
+        }
+      ]
+    },
+    {
+      "id": "pvsneslib",
+      "version": "4.8.0",
+      "channel": "stable",
+      "files": [
+        {
+          "platform": "darwin-arm64",
+          "url": "https://github.com/alekmaul/pvsneslib/releases/download/4.8.0/pvsneslib_480_64b_darwin_release.zip",
+          "size": 8155307,
+          "sha256": "9677aa5b31a9ac5c166ca91faab1acad553bca0f4a779b322082f8eb7564b87c",
+          "strip": 1
+        },
+        {
+          "platform": "linux-x64",
+          "url": "https://github.com/alekmaul/pvsneslib/releases/download/4.8.0/pvsneslib_480_64b_linux_release.zip",
+          "size": 14745226,
+          "sha256": "2ff760177c05fb1cf9f7eb33f5d430ffbac5bccaa90996d70f322f08405cee49",
+          "strip": 1
+        },
+        {
+          "platform": "win32-x64",
+          "url": "https://github.com/alekmaul/pvsneslib/releases/download/4.8.0/pvsneslib_480_64b_windows_release.zip",
+          "size": 10966016,
+          "sha256": "5fefc66470e28f22d59c84bd4a4dcef34f327f0c6c41b40c7f1d67b0007665ca",
+          "strip": 1
+        }
+      ]
+    },
+    {
+      "id": "sgdk",
+      "version": "2.11",
+      "channel": "stable",
+      "files": [
+        {
+          "platform": "darwin-arm64",
+          "url": "https://github.com/Stephane-D/SGDK/archive/refs/tags/v2.11.tar.gz",
+          "size": 73543589,
+          "sha256": "5d34596cfe8ebdfb606a1d17ba0028eab8eb003dc1402902a4f2181b1a80467c",
+          "strip": 1
+        },
+        {
+          "platform": "darwin-x64",
+          "url": "https://github.com/Stephane-D/SGDK/archive/refs/tags/v2.11.tar.gz",
+          "size": 73543589,
+          "sha256": "5d34596cfe8ebdfb606a1d17ba0028eab8eb003dc1402902a4f2181b1a80467c",
+          "strip": 1
+        },
+        {
+          "platform": "linux-x64",
+          "url": "https://github.com/Stephane-D/SGDK/archive/refs/tags/v2.11.tar.gz",
+          "size": 73543589,
+          "sha256": "5d34596cfe8ebdfb606a1d17ba0028eab8eb003dc1402902a4f2181b1a80467c",
+          "strip": 1
+        },
+        {
+          "platform": "linux-arm64",
+          "url": "https://github.com/Stephane-D/SGDK/archive/refs/tags/v2.11.tar.gz",
+          "size": 73543589,
+          "sha256": "5d34596cfe8ebdfb606a1d17ba0028eab8eb003dc1402902a4f2181b1a80467c",
+          "strip": 1
+        },
+        {
+          "platform": "win32-x64",
+          "url": "https://github.com/Stephane-D/SGDK/archive/refs/tags/v2.11.tar.gz",
+          "size": 73543589,
+          "sha256": "5d34596cfe8ebdfb606a1d17ba0028eab8eb003dc1402902a4f2181b1a80467c",
+          "strip": 1
+        }
+      ]
+    }
+  ]
+}

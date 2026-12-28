@@ -1,0 +1,60 @@
+{
+  "id": "m68k-elf-gcc",
+  "target": "m68k-elf",
+  "platforms": [
+    "darwin-arm64",
+    "darwin-x64",
+    "linux-x64",
+    "linux-arm64"
+  ],
+  "versions": [
+    {
+      "version": "13.2.0",
+      "revision": 1,
+      "sources": [
+        {
+          "name": "gcc",
+          "version": "13.2.0",
+          "licence": "GPL-3.0-or-later WITH GCC-exception-3.1",
+          "url": "https://ftp.gnu.org/gnu/gcc/gcc-13.2.0/gcc-13.2.0.tar.xz",
+          "sha256": "e275e76442a6067341a27f04c5c6b83d8613144004c0413528863dc6b5c743da"
+        },
+        {
+          "name": "binutils",
+          "version": "2.40",
+          "licence": "GPL-3.0-or-later",
+          "url": "https://ftp.gnu.org/gnu/binutils/binutils-2.40.tar.xz",
+          "sha256": "0f8a4c272d7f17f369ded10a4aca28b8e304828e95526da482b0ccc4dfc9d8e1"
+        },
+        {
+          "name": "gmp",
+          "version": "6.3.0",
+          "licence": "LGPL-3.0-or-later OR GPL-2.0-or-later",
+          "url": "https://ftp.gnu.org/gnu/gmp/gmp-6.3.0.tar.xz",
+          "sha256": "a3c2b80201b89e68616f4ad30bc66aee4927c3ce50e33929ca819d5c43538898"
+        },
+        {
+          "name": "mpfr",
+          "version": "4.2.1",
+          "licence": "LGPL-3.0-or-later",
+          "url": "https://ftp.gnu.org/gnu/mpfr/mpfr-4.2.1.tar.xz",
+          "sha256": "277807353a6726978996945af13e52829e3abd7a9a5b7fb2793894e18f1fcbb2"
+        },
+        {
+          "name": "mpc",
+          "version": "1.3.1",
+          "licence": "LGPL-3.0-or-later",
+          "url": "https://ftp.gnu.org/gnu/mpc/mpc-1.3.1.tar.gz",
+          "sha256": "ab642492f5cf882b74aa0cb730cd410a81edcdbec895183ce930e706c1c759b8"
+        },
+        {
+          "name": "zstd",
+          "version": "1.5.7",
+          "licence": "BSD-3-Clause OR GPL-2.0-only",
+          "url": "https://github.com/facebook/zstd/releases/download/v1.5.7/zstd-1.5.7.tar.gz",
+          "sha256": "eb33e51f49a15e023950cd7825ca74a4a2b43db8354825ac24fc1b7ee09e6fa3"
+        }
+      ]
+    }
+  ]
+}

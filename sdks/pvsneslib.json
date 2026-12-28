@@ -1,0 +1,43 @@
+{
+  "id": "pvsneslib",
+  "tracking": {
+    "type": "github-release",
+    "repository": "alekmaul/pvsneslib",
+    "version_pattern": "^(\\d+\\.\\d+\\.\\d+)$",
+    "strip": 1,
+    "assets": {
+      "darwin-arm64": "^pvsneslib_\\d+_64b_darwin_release\\.zip$",
+      "linux-x64": "^pvsneslib_\\d+_64b_linux_release\\.zip$",
+      "win32-x64": "^pvsneslib_\\d+_64b_windows_release\\.zip$"
+    }
+  },
+  "versions": [
+    {
+      "version": "4.8.0",
+      "channel": "stable",
+      "files": [
+        {
+          "platform": "darwin-arm64",
+          "url": "https://github.com/alekmaul/pvsneslib/releases/download/4.8.0/pvsneslib_480_64b_darwin_release.zip",
+          "size": 8155307,
+          "sha256": "9677aa5b31a9ac5c166ca91faab1acad553bca0f4a779b322082f8eb7564b87c",
+          "strip": 1
+        },
+        {
+          "platform": "linux-x64",
+          "url": "https://github.com/alekmaul/pvsneslib/releases/download/4.8.0/pvsneslib_480_64b_linux_release.zip",
+          "size": 14745226,
+          "sha256": "2ff760177c05fb1cf9f7eb33f5d430ffbac5bccaa90996d70f322f08405cee49",
+          "strip": 1
+        },
+        {
+          "platform": "win32-x64",
+          "url": "https://github.com/alekmaul/pvsneslib/releases/download/4.8.0/pvsneslib_480_64b_windows_release.zip",
+          "size": 10966016,
+          "sha256": "5fefc66470e28f22d59c84bd4a4dcef34f327f0c6c41b40c7f1d67b0007665ca",
+          "strip": 1
+        }
+      ]
+    }
+  ]
+}

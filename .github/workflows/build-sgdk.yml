@@ -1,0 +1,116 @@
+name: Build SGDK
+
+on:
+  workflow_dispatch:
+    inputs:
+      repository:
+        description: SGDK repository (owner/name). Empty uses variable SGDK_FORK_REPOSITORY
+        type: string
+      ref:
+        description: Branch, tag or commit. Empty uses variable SGDK_FORK_REF
+        type: string
+      publish:
+        description: Publish release and update toolchains.json
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: manifest
+  cancel-in-progress: false
+
+env:
+  SGDK_REPOSITORY: ${{ inputs.repository || vars.SGDK_FORK_REPOSITORY }}
+  SGDK_REF: ${{ inputs.ref || vars.SGDK_FORK_REF }}
+
+jobs:
+  build:
+    name: Build
+    runs-on: ubuntu-24.04
+    outputs:
+      version: ${{ steps.build.outputs.version }}
+      commit: ${{ steps.build.outputs.commit }}
+    steps:
+      - name: Check inputs
+        run: |
+          if [ -z "${SGDK_REPOSITORY}" ] || [ -z "${SGDK_REF}" ]; then
+            echo "SGDK repository or ref not set. Set inputs or variables SGDK_FORK_REPOSITORY and SGDK_FORK_REF." >&2
+            exit 1
+          fi
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: ${{ env.SGDK_REPOSITORY }}
+          ref: ${{ env.SGDK_REF }}
+          path: sgdk-source
+          persist-credentials: false
+
+      - name: Install toolchain
+        run: |
+          python3 scripts/fetch_manifest_file.py m68k-elf-gcc linux-x64 "${RUNNER_TEMP}/tools/m68k-elf-gcc" >> "${GITHUB_PATH}"
+          python3 scripts/fetch_manifest_file.py sgdk-tools linux-x64 "${RUNNER_TEMP}/tools/sgdk-tools" >> "${GITHUB_PATH}"
+
+      - name: Build library
+        id: build
+        run: |
+          base_version="$(sed -n 's/^#define SGDK_VERSION *\([0-9.]*\).*/\1/p' sgdk-source/inc/genesis.h)"
+          commit="$(git -C sgdk-source rev-parse HEAD)"
+          version="${base_version}-${commit:0:7}"
+          bash scripts/build_sgdk.sh sgdk-source "${version}" "${RUNNER_TEMP}/work" "${RUNNER_TEMP}/output"
+          echo "version=${version}" >> "${GITHUB_OUTPUT}"
+          echo "commit=${commit}" >> "${GITHUB_OUTPUT}"
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: sgdk
+          path: ${{ runner.temp }}/output/*.tar.gz
+          if-no-files-found: error
+          retention-days: 14
+
+  publish:
+    name: Publish
+    if: inputs.publish
+    needs: build
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    env:
+      VERSION: ${{ needs.build.outputs.version }}
+      COMMIT: ${{ needs.build.outputs.commit }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.ref_name }}
+
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: sgdk
+          path: ${{ runner.temp }}/output
+
+      - name: Publish
+        run: |
+          tag="sgdk-${VERSION}"
+          archive="${RUNNER_TEMP}/output/sgdk-${VERSION}.tar.gz"
+          source="https://github.com/${SGDK_REPOSITORY}/tree/${COMMIT}"
+          python3 scripts/record_sdk_build.py --file sgdk-fork --identifier sgdk --version "${VERSION}" --channel fork \
+            --source "${source}" \
+            --url "https://github.com/${GITHUB_REPOSITORY}/releases/download/${tag}/sgdk-${VERSION}.tar.gz" \
+            --archive "${archive}"
+          python3 scripts/make_manifest.py
+          gh release create "${tag}" \
+            --title "SGDK ${VERSION}" \
+            --notes "Source: ${source}. Library built with m68k-elf-gcc from toolchains.json." \
+            --target "${GITHUB_SHA}" \
+            "${archive}" toolchains.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add sdks toolchains.json
+          git commit --message "Publish ${tag} on channel fork"
+          git push

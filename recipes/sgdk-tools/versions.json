@@ -1,0 +1,19 @@
+{
+  "id": "sgdk-tools",
+  "platforms": ["darwin-arm64", "darwin-x64", "linux-x64", "linux-arm64"],
+  "versions": [
+    {
+      "version": "2.11",
+      "revision": 1,
+      "sources": [
+        {
+          "name": "sgdk",
+          "version": "2.11",
+          "licence": "MIT (bintos, xgmtool, convsym); zlib-style (sjasm)",
+          "url": "https://github.com/Stephane-D/SGDK/archive/refs/tags/v2.11.tar.gz",
+          "sha256": "5d34596cfe8ebdfb606a1d17ba0028eab8eb003dc1402902a4f2181b1a80467c"
+        }
+      ]
+    }
+  ]
+}
