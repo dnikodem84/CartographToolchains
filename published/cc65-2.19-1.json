@@ -1,0 +1,46 @@
+{
+  "id": "cc65",
+  "version": "2.19",
+  "revision": 1,
+  "channel": "stable",
+  "upstream": "https://github.com/cc65/cc65/archive/refs/tags/V2.19.tar.gz",
+  "sources": [
+    {
+      "name": "cc65",
+      "version": "2.19",
+      "licence": "Zlib",
+      "url": "https://github.com/cc65/cc65/archive/refs/tags/V2.19.tar.gz",
+      "sha256": "157b8051aed7f534e5093471e734e7a95e509c577324099c3c81324ed9d0de77"
+    }
+  ],
+  "files": [
+    {
+      "platform": "darwin-arm64",
+      "url": "https://github.com/dnikodem84/CartographToolchains/releases/download/cc65-2.19-1/cc65-2.19-darwin-arm64.tar.gz",
+      "size": 9177838,
+      "sha256": "43e00fcb7dd9d47d3985aca518b7f392deee073d4fd3c7ec6b354955696af425",
+      "strip": 1
+    },
+    {
+      "platform": "darwin-x64",
+      "url": "https://github.com/dnikodem84/CartographToolchains/releases/download/cc65-2.19-1/cc65-2.19-darwin-x64.tar.gz",
+      "size": 9212463,
+      "sha256": "6531ddeff47693144a0a2ed7af7405fea1cafe5b2e6bb801628264eafdc331fe",
+      "strip": 1
+    },
+    {
+      "platform": "linux-x64",
+      "url": "https://github.com/dnikodem84/CartographToolchains/releases/download/cc65-2.19-1/cc65-2.19-linux-x64.tar.gz",
+      "size": 9177900,
+      "sha256": "af7b0020ddf9a066482a383c38485326a7513542a28949e15d60b58d3e088756",
+      "strip": 1
+    },
+    {
+      "platform": "linux-arm64",
+      "url": "https://github.com/dnikodem84/CartographToolchains/releases/download/cc65-2.19-1/cc65-2.19-linux-arm64.tar.gz",
+      "size": 9168809,
+      "sha256": "46357bd16ddc93d2c55819e3352a42fb28b3a366240df43f2f72373b36f8b309",
+      "strip": 1
+    }
+  ]
+}
