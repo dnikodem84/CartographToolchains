@@ -1,0 +1,46 @@
+{
+  "id": "sgdk-tools",
+  "version": "2.11",
+  "revision": 1,
+  "channel": "stable",
+  "upstream": "https://github.com/Stephane-D/SGDK/archive/refs/tags/v2.11.tar.gz",
+  "sources": [
+    {
+      "name": "sgdk",
+      "version": "2.11",
+      "licence": "MIT (bintos, xgmtool, convsym); zlib-style (sjasm)",
+      "url": "https://github.com/Stephane-D/SGDK/archive/refs/tags/v2.11.tar.gz",
+      "sha256": "5d34596cfe8ebdfb606a1d17ba0028eab8eb003dc1402902a4f2181b1a80467c"
+    }
+  ],
+  "files": [
+    {
+      "platform": "darwin-arm64",
+      "url": "https://github.com/dnikodem84/CartographToolchains/releases/download/sgdk-tools-2.11-1/sgdk-tools-2.11-darwin-arm64.tar.gz",
+      "size": 154331,
+      "sha256": "848727fedf55df8ef22fa13ff5ccaeccd919825f3bcda59e3b977a68ad46b62f",
+      "strip": 1
+    },
+    {
+      "platform": "darwin-x64",
+      "url": "https://github.com/dnikodem84/CartographToolchains/releases/download/sgdk-tools-2.11-1/sgdk-tools-2.11-darwin-x64.tar.gz",
+      "size": 162417,
+      "sha256": "9193fd8e4c94ce65005327a0c238708e268b06fd1630a13905d3d3c7d39f10cd",
+      "strip": 1
+    },
+    {
+      "platform": "linux-x64",
+      "url": "https://github.com/dnikodem84/CartographToolchains/releases/download/sgdk-tools-2.11-1/sgdk-tools-2.11-linux-x64.tar.gz",
+      "size": 913737,
+      "sha256": "e5c0ef414bd2f1fef708d257d2431be170638174b9e7389a43284e3428011453",
+      "strip": 1
+    },
+    {
+      "platform": "linux-arm64",
+      "url": "https://github.com/dnikodem84/CartographToolchains/releases/download/sgdk-tools-2.11-1/sgdk-tools-2.11-linux-arm64.tar.gz",
+      "size": 880639,
+      "sha256": "afcb848a8db8d9beb062c164131140196a22d50419fd2499a41b8020a6992678",
+      "strip": 1
+    }
+  ]
+}
