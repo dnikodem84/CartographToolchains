@@ -1,0 +1,46 @@
+{
+  "id": "devkitsms",
+  "version": "2026.12.24",
+  "revision": 1,
+  "channel": "stable",
+  "upstream": "https://github.com/sverx/devkitSMS/archive/57927e3a60211c3aedf7075f6f2a0553638f70cb.tar.gz",
+  "sources": [
+    {
+      "name": "devkitSMS",
+      "version": "commit 57927e3a60211c3aedf7075f6f2a0553638f70cb",
+      "licence": "Unlicense (tools, SMSlib, SGlib, PSGlib, MBMlib); GPL-2.0-or-later with linking exception (crt0)",
+      "url": "https://github.com/sverx/devkitSMS/archive/57927e3a60211c3aedf7075f6f2a0553638f70cb.tar.gz",
+      "sha256": "c3f39071c32991166cba3b8b2f373a0a81b28cb61baab24d0fcc5a2cf3a91015"
+    }
+  ],
+  "files": [
+    {
+      "platform": "darwin-arm64",
+      "url": "https://github.com/dnikodem84/CartographToolchains/releases/download/devkitsms-2026.12.24-1/devkitsms-2026.12.24-darwin-arm64.tar.gz",
+      "size": 189807,
+      "sha256": "c8a52d089d8ece4c42addcdb0793bc74e7c67391d74375192a3b4e31258168d9",
+      "strip": 1
+    },
+    {
+      "platform": "darwin-x64",
+      "url": "https://github.com/dnikodem84/CartographToolchains/releases/download/devkitsms-2026.12.24-1/devkitsms-2026.12.24-darwin-x64.tar.gz",
+      "size": 185857,
+      "sha256": "24a1e279a04e5336265461d4dcce374aef8967bd97750beaa6636d1e2c01fbf2",
+      "strip": 1
+    },
+    {
+      "platform": "linux-x64",
+      "url": "https://github.com/dnikodem84/CartographToolchains/releases/download/devkitsms-2026.12.24-1/devkitsms-2026.12.24-linux-x64.tar.gz",
+      "size": 189512,
+      "sha256": "84e621511940784ef85d435395cc1119424e69bdd4ec8d7c835a653d56eeae3d",
+      "strip": 1
+    },
+    {
+      "platform": "linux-arm64",
+      "url": "https://github.com/dnikodem84/CartographToolchains/releases/download/devkitsms-2026.12.24-1/devkitsms-2026.12.24-linux-arm64.tar.gz",
+      "size": 191243,
+      "sha256": "fe218873b34fc08ccc6c29f32c16f2cd5c1e51a7ee5e8b4df1dc657139ea6171",
+      "strip": 1
+    }
+  ]
+}
