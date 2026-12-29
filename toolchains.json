@@ -2,6 +2,43 @@
   "format": 1,
   "tools": [
     {
+      "id": "m68k-elf-gcc",
+      "version": "13.2.0",
+      "revision": 1,
+      "upstream": "https://ftp.gnu.org/gnu/gcc/gcc-13.2.0/gcc-13.2.0.tar.xz",
+      "channel": "stable",
+      "files": [
+        {
+          "platform": "darwin-arm64",
+          "url": "https://github.com/dnikodem84/CartographToolchains/releases/download/m68k-elf-gcc-13.2.0-1/m68k-elf-gcc-13.2.0-darwin-arm64.tar.gz",
+          "size": 34192740,
+          "sha256": "95747a0f70f4eece5fb55e14fd2de94bec10fe9ee18a8ab76dd09bbc851b2ea0",
+          "strip": 1
+        },
+        {
+          "platform": "darwin-x64",
+          "url": "https://github.com/dnikodem84/CartographToolchains/releases/download/m68k-elf-gcc-13.2.0-1/m68k-elf-gcc-13.2.0-darwin-x64.tar.gz",
+          "size": 36257456,
+          "sha256": "f99b4964c814e94e83bea3aeb78c6fa1b8157f8666a4d7ec0a1b2dd6feae5a0e",
+          "strip": 1
+        },
+        {
+          "platform": "linux-x64",
+          "url": "https://github.com/dnikodem84/CartographToolchains/releases/download/m68k-elf-gcc-13.2.0-1/m68k-elf-gcc-13.2.0-linux-x64.tar.gz",
+          "size": 42234371,
+          "sha256": "ccccff9ae16edb23b2d31a7f66a6b1dd64afb2c1ad626ebff996e5ab5b7d605c",
+          "strip": 1
+        },
+        {
+          "platform": "linux-arm64",
+          "url": "https://github.com/dnikodem84/CartographToolchains/releases/download/m68k-elf-gcc-13.2.0-1/m68k-elf-gcc-13.2.0-linux-arm64.tar.gz",
+          "size": 41364906,
+          "sha256": "29cc7a79105501c4f630851df3968e07129ab6ad531fca4803de72a04747b46e",
+          "strip": 1
+        }
+      ]
+    },
+    {
       "id": "sgdk-tools",
       "version": "2.11",
       "revision": 1,

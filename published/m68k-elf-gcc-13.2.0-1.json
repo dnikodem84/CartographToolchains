@@ -1,0 +1,81 @@
+{
+  "id": "m68k-elf-gcc",
+  "version": "13.2.0",
+  "revision": 1,
+  "channel": "stable",
+  "upstream": "https://ftp.gnu.org/gnu/gcc/gcc-13.2.0/gcc-13.2.0.tar.xz",
+  "sources": [
+    {
+      "name": "gcc",
+      "version": "13.2.0",
+      "licence": "GPL-3.0-or-later WITH GCC-exception-3.1",
+      "url": "https://ftp.gnu.org/gnu/gcc/gcc-13.2.0/gcc-13.2.0.tar.xz",
+      "sha256": "e275e76442a6067341a27f04c5c6b83d8613144004c0413528863dc6b5c743da"
+    },
+    {
+      "name": "binutils",
+      "version": "2.40",
+      "licence": "GPL-3.0-or-later",
+      "url": "https://ftp.gnu.org/gnu/binutils/binutils-2.40.tar.xz",
+      "sha256": "0f8a4c272d7f17f369ded10a4aca28b8e304828e95526da482b0ccc4dfc9d8e1"
+    },
+    {
+      "name": "gmp",
+      "version": "6.3.0",
+      "licence": "LGPL-3.0-or-later OR GPL-2.0-or-later",
+      "url": "https://ftp.gnu.org/gnu/gmp/gmp-6.3.0.tar.xz",
+      "sha256": "a3c2b80201b89e68616f4ad30bc66aee4927c3ce50e33929ca819d5c43538898"
+    },
+    {
+      "name": "mpfr",
+      "version": "4.2.1",
+      "licence": "LGPL-3.0-or-later",
+      "url": "https://ftp.gnu.org/gnu/mpfr/mpfr-4.2.1.tar.xz",
+      "sha256": "277807353a6726978996945af13e52829e3abd7a9a5b7fb2793894e18f1fcbb2"
+    },
+    {
+      "name": "mpc",
+      "version": "1.3.1",
+      "licence": "LGPL-3.0-or-later",
+      "url": "https://ftp.gnu.org/gnu/mpc/mpc-1.3.1.tar.gz",
+      "sha256": "ab642492f5cf882b74aa0cb730cd410a81edcdbec895183ce930e706c1c759b8"
+    },
+    {
+      "name": "zstd",
+      "version": "1.5.7",
+      "licence": "BSD-3-Clause OR GPL-2.0-only",
+      "url": "https://github.com/facebook/zstd/releases/download/v1.5.7/zstd-1.5.7.tar.gz",
+      "sha256": "eb33e51f49a15e023950cd7825ca74a4a2b43db8354825ac24fc1b7ee09e6fa3"
+    }
+  ],
+  "files": [
+    {
+      "platform": "darwin-arm64",
+      "url": "https://github.com/dnikodem84/CartographToolchains/releases/download/m68k-elf-gcc-13.2.0-1/m68k-elf-gcc-13.2.0-darwin-arm64.tar.gz",
+      "size": 34192740,
+      "sha256": "95747a0f70f4eece5fb55e14fd2de94bec10fe9ee18a8ab76dd09bbc851b2ea0",
+      "strip": 1
+    },
+    {
+      "platform": "darwin-x64",
+      "url": "https://github.com/dnikodem84/CartographToolchains/releases/download/m68k-elf-gcc-13.2.0-1/m68k-elf-gcc-13.2.0-darwin-x64.tar.gz",
+      "size": 36257456,
+      "sha256": "f99b4964c814e94e83bea3aeb78c6fa1b8157f8666a4d7ec0a1b2dd6feae5a0e",
+      "strip": 1
+    },
+    {
+      "platform": "linux-x64",
+      "url": "https://github.com/dnikodem84/CartographToolchains/releases/download/m68k-elf-gcc-13.2.0-1/m68k-elf-gcc-13.2.0-linux-x64.tar.gz",
+      "size": 42234371,
+      "sha256": "ccccff9ae16edb23b2d31a7f66a6b1dd64afb2c1ad626ebff996e5ab5b7d605c",
+      "strip": 1
+    },
+    {
+      "platform": "linux-arm64",
+      "url": "https://github.com/dnikodem84/CartographToolchains/releases/download/m68k-elf-gcc-13.2.0-1/m68k-elf-gcc-13.2.0-linux-arm64.tar.gz",
+      "size": 41364906,
+      "sha256": "29cc7a79105501c4f630851df3968e07129ab6ad531fca4803de72a04747b46e",
+      "strip": 1
+    }
+  ]
+}
