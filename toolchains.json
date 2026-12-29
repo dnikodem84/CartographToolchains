@@ -149,6 +149,49 @@
     },
     {
       "id": "sgdk",
+      "version": "2.12-d90736f",
+      "channel": "fork",
+      "source": "https://github.com/dnikodem84/SGDK/tree/d90736f025d9e1e5dac280d3a602796562821546",
+      "files": [
+        {
+          "platform": "darwin-arm64",
+          "url": "https://github.com/dnikodem84/CartographToolchains/releases/download/sgdk-2.12-d90736f/sgdk-2.12-d90736f.tar.gz",
+          "size": 67270915,
+          "sha256": "a6508b29d9303b288972912561e71e070d81125ca07d6bc277286a141f0613d6",
+          "strip": 1
+        },
+        {
+          "platform": "darwin-x64",
+          "url": "https://github.com/dnikodem84/CartographToolchains/releases/download/sgdk-2.12-d90736f/sgdk-2.12-d90736f.tar.gz",
+          "size": 67270915,
+          "sha256": "a6508b29d9303b288972912561e71e070d81125ca07d6bc277286a141f0613d6",
+          "strip": 1
+        },
+        {
+          "platform": "linux-x64",
+          "url": "https://github.com/dnikodem84/CartographToolchains/releases/download/sgdk-2.12-d90736f/sgdk-2.12-d90736f.tar.gz",
+          "size": 67270915,
+          "sha256": "a6508b29d9303b288972912561e71e070d81125ca07d6bc277286a141f0613d6",
+          "strip": 1
+        },
+        {
+          "platform": "linux-arm64",
+          "url": "https://github.com/dnikodem84/CartographToolchains/releases/download/sgdk-2.12-d90736f/sgdk-2.12-d90736f.tar.gz",
+          "size": 67270915,
+          "sha256": "a6508b29d9303b288972912561e71e070d81125ca07d6bc277286a141f0613d6",
+          "strip": 1
+        },
+        {
+          "platform": "win32-x64",
+          "url": "https://github.com/dnikodem84/CartographToolchains/releases/download/sgdk-2.12-d90736f/sgdk-2.12-d90736f.tar.gz",
+          "size": 67270915,
+          "sha256": "a6508b29d9303b288972912561e71e070d81125ca07d6bc277286a141f0613d6",
+          "strip": 1
+        }
+      ]
+    },
+    {
+      "id": "sgdk",
       "version": "2.11",
       "channel": "stable",
       "files": [
