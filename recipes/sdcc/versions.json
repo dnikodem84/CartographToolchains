@@ -1,0 +1,26 @@
+{
+  "id": "sdcc",
+  "platforms": ["darwin-arm64", "darwin-x64", "linux-x64", "linux-arm64"],
+  "versions": [
+    {
+      "version": "4.6.0",
+      "revision": 1,
+      "sources": [
+        {
+          "name": "sdcc",
+          "version": "4.6.0",
+          "licence": "GPL-2.0-or-later (compiler), GPL-3.0-or-later (sdbinutils), GPL-2.0-or-later with linking exception (libraries)",
+          "url": "https://downloads.sourceforge.net/project/sdcc/sdcc/4.6.0/sdcc-src-4.6.0.tar.bz2",
+          "sha256": "5fd6a93e5997ce01756868fe35e441095cfb637894a80c262514a634094973b6"
+        },
+        {
+          "name": "boost",
+          "version": "1.87.0",
+          "licence": "BSL-1.0",
+          "url": "https://archives.boost.io/release/1.87.0/source/boost_1_87_0.tar.bz2",
+          "sha256": "af57be25cb4c4f4b413ed692fe378affb4352ea50fbe294a11ef548f4d527d89"
+        }
+      ]
+    }
+  ]
+}

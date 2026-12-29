@@ -37,7 +37,10 @@ Archives are `.tar.gz` or `.zip`. Each unpacks into one top folder. Tool archive
 
 | Id | Contents | Platforms | Source |
 |---|---|---|---|
+| `cc65` | cc65 2.19: compiler, assembler, linker, target libraries | macOS arm64 and x64, Linux x64 and arm64 | `recipes/cc65` |
+| `devkitsms` | devkitSMS at commit `57927e3`: `makesms`, `makecvmc`, `ihx2sms`, `folder2c`, `assets2banks.py`, libraries, headers, examples | macOS arm64 and x64, Linux x64 and arm64 | `recipes/devkitsms` |
 | `m68k-elf-gcc` | GCC 13.2.0 (C, LTO, 68000 `libgcc`), binutils 2.40 | macOS arm64 and x64, Linux x64 and arm64 | `recipes/m68k-elf-gcc` |
+| `sdcc` | SDCC 4.6.0: compiler, assemblers, linkers, `sdar`, `makebin`, libraries for `z80` and `sm83` | macOS arm64 and x64, Linux x64 and arm64 | `recipes/sdcc` |
 | `sgdk-tools` | `sjasm`, `bintos`, `convsym`, `xgmtool` from SGDK 2.11 | macOS arm64 and x64, Linux x64 and arm64 | `recipes/sgdk-tools` |
 
 GCC 13.2.0 matches the compiler in SGDK 2.11. `lib/libmd.a` in SGDK holds LTO objects compressed with Zstandard. GCC rejects LTO objects from another release series, and reads them only when built with Zstandard.
@@ -45,6 +48,12 @@ GCC 13.2.0 matches the compiler in SGDK 2.11. `lib/libmd.a` in SGDK holds LTO ob
 GMP, MPFR, MPC and Zstandard are linked statically. One patch from the GCC 13 release branch is applied (PR 111632, build failure with current libc++).
 
 SGDK's Windows release includes its own compiler. No Windows build is made here.
+
+cc65 reads its libraries, headers and linker configurations from `CC65_HOME`. Set `CC65_HOME` to `share/cc65` inside the unpacked archive.
+
+SDCC is built with ports `z80` and `sm83` only. Simulators, debugger and non-free libraries are left out. SDCC finds its headers and libraries relative to `bin/`.
+
+devkitSMS has no release tag newer than v1.2 (2022). The recipe pins one commit; the version is the commit date. Libraries `crt0`, `SMSlib`, `SGlib`, `PSGlib` and `MBMlib` are rebuilt from source with `sdcc` from `toolchains.json`. Upstream's prebuilt libraries do not link with SDCC 4.6.0. `assets2banks.py` needs Python 3.
 
 ## SDKs
 
@@ -87,12 +96,15 @@ Linux builds run in a `manylinux_2_28` container. Minimum glibc: 2.28. macOS bui
 
 | Tool | Test |
 |---|---|
+| `cc65` | Builds a C source for target `nes` with `cl65`. Checks iNES header and ROM size. |
+| `devkitsms` | Builds `examples/hello_sms` with `sdcc` and the packaged libraries. Converts with `ihx2sms` and `makesms`. Checks ROM size and `TMR SEGA` header. |
 | `m68k-elf-gcc` | Builds `sample/basics/hello-world` from SGDK 2.11 against its `lib/libmd.a`. Checks ROM size and header. |
+| `sdcc` | Compiles and links a C source for `z80` and `sm83`. Creates a library with `sdar` and a binary with `makebin`. |
 | `sgdk-tools` | Assembles a Z80 source with `sjasm`, converts the output with `bintos`, starts `convsym` and `xgmtool`. |
 
 ## Local build
 
-Requirements: C and C++ compiler, `make`, `python3`, zlib headers. About 3 GB of free disk for `m68k-elf-gcc`.
+Requirements: C and C++ compiler, `make`, `python3`, zlib headers. `sdcc` also needs `bison` and `flex`. About 3 GB of free disk for `m68k-elf-gcc`.
 
 ```sh
 python3 scripts/fetch_sources.py recipes/m68k-elf-gcc/versions.json 13.2.0 "$PWD/build/sources"
@@ -100,7 +112,7 @@ bash recipes/m68k-elf-gcc/build.sh 13.2.0 darwin-arm64 "$PWD/build/sources" "$PW
 bash tests/smoke_m68k_elf_gcc.sh build/output/m68k-elf-gcc-13.2.0-darwin-arm64.tar.gz "$PWD/build/smoke"
 ```
 
-The smoke test needs `java` on `PATH`.
+The `m68k-elf-gcc` smoke test needs `java` on `PATH`. The `devkitsms` build and smoke test read the `sdcc` bin folder from `SDCC_BIN`; when unset, they download `sdcc` from `toolchains.json`.
 
 ## New version of a tool
 
@@ -119,6 +131,13 @@ Each archive holds the licence texts of its contents under `share/licenses/` and
 | GMP | LGPL-3.0-or-later or GPL-2.0-or-later |
 | MPFR, MPC | LGPL-3.0-or-later |
 | Zstandard | BSD-3-Clause or GPL-2.0-only |
+| cc65 | Zlib |
+| SDCC compiler | GPL-2.0-or-later |
+| SDCC libraries | GPL-2.0-or-later with linking exception |
+| sdbinutils | GPL-3.0-or-later |
+| Boost (headers compiled into SDCC) | BSL-1.0 |
+| devkitSMS tools and libraries | Unlicense |
+| devkitSMS `crt0` | GPL-2.0-or-later with linking exception |
 | sjasm | zlib-style licence |
 | convsym, bintos, xgmtool | MIT |
 

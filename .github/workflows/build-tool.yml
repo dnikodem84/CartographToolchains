@@ -7,7 +7,10 @@ on:
         description: Recipe
         type: choice
         options:
+          - cc65
+          - devkitsms
           - m68k-elf-gcc
+          - sdcc
           - sgdk-tools
         required: true
       version:
@@ -67,6 +70,13 @@ jobs:
       - name: Fetch sources
         run: python3 scripts/fetch_sources.py "recipes/${RECIPE}/versions.json" "${VERSION}" "${RUNNER_TEMP}/build/sources"
 
+      - name: Fetch SDCC
+        if: inputs.recipe == 'devkitsms'
+        run: |
+          sdcc_bin="$(python3 scripts/fetch_manifest_file.py sdcc "${PLATFORM}" "${RUNNER_TEMP}/build/tools/sdcc")"
+          echo "SDCC_BIN=${sdcc_bin}" >> "${GITHUB_ENV}"
+          echo "SDCC_BIN_IN_CONTAINER=/build${sdcc_bin#"${RUNNER_TEMP}/build"}" >> "${GITHUB_ENV}"
+
       - name: Build on macOS
         if: runner.os == 'macOS'
         run: |
@@ -79,8 +89,9 @@ jobs:
           docker run --rm \
             --volume "${GITHUB_WORKSPACE}:/repository:ro" \
             --volume "${RUNNER_TEMP}/build:/build" \
+            --env SDCC_BIN="${SDCC_BIN_IN_CONTAINER:-}" \
             "${CONTAINER}" \
-            bash -c "dnf install -y zlib-devel && bash /repository/recipes/${RECIPE}/build.sh ${VERSION} ${PLATFORM} /build/sources /build/work /build/output"
+            bash -c "dnf install -y zlib-devel bison flex && bash /repository/recipes/${RECIPE}/build.sh ${VERSION} ${PLATFORM} /build/sources /build/work /build/output"
           sudo chown -R "$(id -u):$(id -g)" "${RUNNER_TEMP}/build"
 
       - name: Smoke test

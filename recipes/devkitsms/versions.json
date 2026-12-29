@@ -1,0 +1,19 @@
+{
+  "id": "devkitsms",
+  "platforms": ["darwin-arm64", "darwin-x64", "linux-x64", "linux-arm64"],
+  "versions": [
+    {
+      "version": "2026.12.24",
+      "revision": 1,
+      "sources": [
+        {
+          "name": "devkitSMS",
+          "version": "commit 57927e3a60211c3aedf7075f6f2a0553638f70cb",
+          "licence": "Unlicense (tools, SMSlib, SGlib, PSGlib, MBMlib); GPL-2.0-or-later with linking exception (crt0)",
+          "url": "https://github.com/sverx/devkitSMS/archive/57927e3a60211c3aedf7075f6f2a0553638f70cb.tar.gz",
+          "sha256": "c3f39071c32991166cba3b8b2f373a0a81b28cb61baab24d0fcc5a2cf3a91015"
+        }
+      ]
+    }
+  ]
+}

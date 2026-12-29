@@ -1,0 +1,19 @@
+{
+  "id": "cc65",
+  "platforms": ["darwin-arm64", "darwin-x64", "linux-x64", "linux-arm64"],
+  "versions": [
+    {
+      "version": "2.19",
+      "revision": 1,
+      "sources": [
+        {
+          "name": "cc65",
+          "version": "2.19",
+          "licence": "Zlib",
+          "url": "https://github.com/cc65/cc65/archive/refs/tags/V2.19.tar.gz",
+          "sha256": "157b8051aed7f534e5093471e734e7a95e509c577324099c3c81324ed9d0de77"
+        }
+      ]
+    }
+  ]
+}
