@@ -2,6 +2,22 @@
   "format": 1,
   "tools": [
     {
+      "id": "busybox",
+      "version": "FRP-6354",
+      "revision": 1,
+      "upstream": "https://github.com/rmyorston/busybox-w32/archive/refs/tags/FRP-6354-g5f09fb446.tar.gz",
+      "channel": "stable",
+      "files": [
+        {
+          "platform": "win32-x64",
+          "url": "https://github.com/dnikodem84/CartographToolchains/releases/download/busybox-FRP-6354-1/busybox-FRP-6354-win32-x64.tar.gz",
+          "size": 16636496,
+          "sha256": "55d5cdf092e324051c365f4137aaa22a64c24e6a1140b9e917582fc2e4811ea2",
+          "strip": 1
+        }
+      ]
+    },
+    {
       "id": "cc65",
       "version": "2.19",
       "revision": 1,
