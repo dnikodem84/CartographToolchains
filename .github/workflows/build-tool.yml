@@ -9,6 +9,7 @@ on:
         options:
           - cc65
           - devkitsms
+          - libsfx
           - m68k-elf-gcc
           - sdcc
           - sgdk-tools
@@ -106,7 +107,7 @@ jobs:
           MSYSTEM: UCRT64
           CHERE_INVOKING: 1
         run: |
-          pacman --sync --noconfirm --needed make bison flex patch python mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-zlib
+          pacman --sync --noconfirm --needed make bison flex patch python mingw-w64-ucrt-x86_64-gcc mingw-w64-ucrt-x86_64-cmake mingw-w64-ucrt-x86_64-zlib
           build_directory="$(cygpath --unix "${RUNNER_TEMP}")/build"
           python3 scripts/fetch_sources.py "recipes/${RECIPE}/versions.json" "${VERSION}" "${build_directory}/sources"
           if [ "${RECIPE}" = "devkitsms" ]; then
