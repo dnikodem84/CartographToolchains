@@ -1,0 +1,59 @@
+--- a/src/cc65/codegen.c
++++ b/src/cc65/codegen.c
+@@ -644,7 +644,7 @@
+ 
+ 
+ 
+-void g_getimmed (unsigned Flags, unsigned long Val, long Offs)
++void g_getimmed (unsigned Flags, uintptr_t Val, long Offs)
+ /* Load a constant into the primary register */
+ {
+     unsigned char B1, B2, B3, B4;
+@@ -4137,7 +4137,7 @@
+ 
+ 
+ 
+-void g_defdata (unsigned flags, unsigned long val, long offs)
++void g_defdata (unsigned flags, uintptr_t val, long offs)
+ /* Define data with the size given in flags */
+ {
+     if (flags & CF_CONST) {
+@@ -4146,15 +4146,15 @@
+         switch (flags & CF_TYPEMASK) {
+ 
+             case CF_CHAR:
+-                AddDataLine ("\t.byte\t$%02lX", val & 0xFF);
++                AddDataLine ("\t.byte\t$%02lX", (unsigned long) (val & 0xFF));
+                 break;
+ 
+             case CF_INT:
+-                AddDataLine ("\t.word\t$%04lX", val & 0xFFFF);
++                AddDataLine ("\t.word\t$%04lX", (unsigned long) (val & 0xFFFF));
+                 break;
+ 
+             case CF_LONG:
+-                AddDataLine ("\t.dword\t$%08lX", val & 0xFFFFFFFF);
++                AddDataLine ("\t.dword\t$%08lX", (unsigned long) (val & 0xFFFFFFFF));
+                 break;
+ 
+             default:
+--- a/src/cc65/codegen.h
++++ b/src/cc65/codegen.h
+@@ -264,7 +264,7 @@
+ 
+ 
+ 
+-void g_getimmed (unsigned Flags, unsigned long Val, long Offs);
++void g_getimmed (unsigned Flags, uintptr_t Val, long Offs);
+ /* Load a constant into the primary register */
+ 
+ void g_getstatic (unsigned Flags, uintptr_t Label, long Offs);
+@@ -447,7 +447,7 @@
+ void g_res (unsigned n);
+ /* Reserve static storage, n bytes */
+ 
+-void g_defdata (unsigned flags, unsigned long val, long offs);
++void g_defdata (unsigned flags, uintptr_t val, long offs);
+ /* Define data with the size given in flags */
+ 
+ void g_defbytes (const void* bytes, unsigned count);

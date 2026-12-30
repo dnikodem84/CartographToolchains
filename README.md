@@ -53,7 +53,7 @@ GMP, MPFR, MPC and Zstandard are linked statically. One patch from the GCC 13 re
 
 SGDK's source tree includes its Windows compiler and tools. `m68k-elf-gcc` and `sgdk-tools` have no Windows build here.
 
-cc65 reads its libraries, headers and linker configurations from `CC65_HOME`. Set `CC65_HOME` to `share/cc65` inside the unpacked archive.
+cc65 reads its libraries, headers and linker configurations from `CC65_HOME`. Set `CC65_HOME` to `share/cc65` inside the unpacked archive. One patch widens two code generator parameters from `unsigned long` to `uintptr_t`; they carry label name pointers, and `unsigned long` is 32 bits on 64-bit Windows.
 
 SDCC is built with ports `z80` and `sm83` only. Simulators, debugger and non-free libraries are left out. SDCC finds its headers and libraries relative to `bin/`.
 

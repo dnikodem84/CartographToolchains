@@ -31,8 +31,8 @@ case "${platform}" in
     jobs="$(nproc)"
     ;;
   win32-*)
-    link_flags="-static -Wl,--stack,16777216"
-    make_options+=("EXE_SUFFIX=.exe" "USER_CFLAGS=-std=gnu17 -fno-strict-aliasing -fwrapv")
+    link_flags="-static"
+    make_options+=("EXE_SUFFIX=.exe")
     jobs="$(nproc)"
     ;;
   *)
@@ -46,6 +46,10 @@ mkdir -p "${source_directory}" "${output_directory}"
 
 for archive in "${sources_directory}"/*.tar.gz; do
   tar -xzf "${archive}" -C "${source_directory}" --strip-components=1
+done
+
+for patch_file in "${recipe_directory}/patches/${version}"/*.patch; do
+  patch -p1 -d "${source_directory}" < "${patch_file}"
 done
 
 cd "${source_directory}"
@@ -64,6 +68,7 @@ cp "${source_directory}/LICENSE" "${licence_directory}/"
 build_record_directory="${package_directory}/share/cartograph-toolchains/cc65"
 mkdir -p "${build_record_directory}"
 cp "${recipe_directory}/versions.json" "${recipe_directory}/build.sh" "${build_record_directory}/"
+cp -R "${recipe_directory}/patches/${version}" "${build_record_directory}/patches"
 
 archive_path="${output_directory}/${package_name}-${platform}.tar.gz"
 COPYFILE_DISABLE=1 tar -czf "${archive_path}" -C "${work_directory}" "${package_name}"

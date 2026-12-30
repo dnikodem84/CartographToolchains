@@ -32,7 +32,7 @@ case "${platform}" in
     ;;
   win32-*)
     link_flags="-static"
-    export PATH="${source_directory}/bin:${source_directory}/support/cpp:${PATH}"
+    export PATH="${source_directory}/support/cpp/gcc:${PATH}"
     jobs="$(nproc)"
     ;;
   *)
@@ -60,6 +60,12 @@ cd "${source_directory}"
   --disable-mos6502-port --disable-mos65c02-port --disable-f8-port --disable-f8l-port \
   --disable-ucsim --disable-sdcdb --disable-non-free --without-zstd \
   CPPFLAGS="-I${boost_directory}" LDFLAGS="${link_flags}"
+case "${platform}" in
+  win32-*)
+    make -j "${jobs}" sdcc-libs
+    cp support/cpp/gcc/cpp.exe bin/sdcpp.exe
+    ;;
+esac
 make -j "${jobs}"
 make install DESTDIR="${stage_directory}"
 
