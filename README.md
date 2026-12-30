@@ -40,6 +40,7 @@ Archives are `.tar.gz` or `.zip`. Each unpacks into one top folder. Tool archive
 | `cc65` | cc65 2.19: compiler, assembler, linker, target libraries | macOS arm64 and x64, Linux x64 and arm64, Windows x64 | `recipes/cc65` |
 | `devkitsms` | devkitSMS at commit `57927e3`: `makesms`, `makecvmc`, `ihx2sms`, `folder2c`, `assets2banks.py`, libraries, headers, examples | macOS arm64 and x64, Linux x64 and arm64, Windows x64 | `recipes/devkitsms` |
 | `libsfx` | libSFX at commit `61b3ea9`: `ca65`, `ld65`, `superfamiconv`, `superfamicheck`, `brr_encoder`, `brr_decoder`, `spc_decoder`, `lz4`, `make_breakpoints`, `libSFX.make`, include files, examples | macOS arm64 and x64, Linux x64 and arm64, Windows x64 | `recipes/libsfx` |
+| `make` | GNU Make 4.4.1 | Windows x64 | `recipes/make` |
 | `m68k-elf-gcc` | GCC 13.2.0 (C, LTO, 68000 `libgcc`), binutils 2.40 | macOS arm64 and x64, Linux x64 and arm64 | `recipes/m68k-elf-gcc` |
 | `sdcc` | SDCC 4.6.0: compiler, assemblers, linkers, `sdar`, `makebin`, libraries for `z80` and `sm83` | macOS arm64 and x64, Linux x64 and arm64, Windows x64 | `recipes/sdcc` |
 | `sgdk-tools` | `sjasm`, `bintos`, `convsym`, `xgmtool` from SGDK 2.11 | macOS arm64 and x64, Linux x64 and arm64 | `recipes/sgdk-tools` |
@@ -57,6 +58,8 @@ SDCC is built with ports `z80` and `sm83` only. Simulators, debugger and non-fre
 devkitSMS has no release tag newer than v1.2 (2022). The recipe pins one commit; the version is the commit date. Libraries `crt0`, `SMSlib`, `SGlib`, `PSGlib` and `MBMlib` are rebuilt from source with `sdcc` from `toolchains.json`. Upstream's prebuilt libraries do not link with SDCC 4.6.0. `assets2banks.py` needs Python 3.
 
 libSFX has no release tag. The recipe pins one commit; the version is the commit date. Each program is built from the commit that libSFX pins as a submodule. `ca65` and `ld65` come from cc65 commit `cc3c40c`, not from cc65 2.19. One patch changes `libSFX.make` to read programs from `bin/`. Projects need GNU `make`.
+
+`make` is built for Windows only. macOS and Linux supply their own. `make.exe` runs recipe lines with `sh.exe` when one is on `PATH`, otherwise with `cmd.exe`. Makefiles that call `rm`, `mkdir -p` or shell scripts need a POSIX shell and core utilities, which this archive does not hold.
 
 ## SDKs
 
@@ -147,6 +150,7 @@ Each archive holds the licence texts of its contents under `share/licenses/` and
 | lz4 program | GPL-2.0-or-later |
 | lz4 library | BSD-2-Clause |
 | sjasm | zlib-style licence |
+| GNU Make | GPL-3.0-or-later |
 | convsym, bintos, xgmtool | MIT |
 
 Source for every binary: the addresses in `recipes/<id>/versions.json`, plus the patches and build script in the same folder at the release tag.

@@ -11,6 +11,7 @@ on:
           - devkitsms
           - libsfx
           - m68k-elf-gcc
+          - make
           - sdcc
           - sgdk-tools
         required: true
