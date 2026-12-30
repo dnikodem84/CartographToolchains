@@ -129,6 +129,22 @@
       ]
     },
     {
+      "id": "make",
+      "version": "4.4.1",
+      "revision": 1,
+      "upstream": "https://ftp.gnu.org/gnu/make/make-4.4.1.tar.gz",
+      "channel": "stable",
+      "files": [
+        {
+          "platform": "win32-x64",
+          "url": "https://github.com/dnikodem84/CartographToolchains/releases/download/make-4.4.1-1/make-4.4.1-win32-x64.tar.gz",
+          "size": 157777,
+          "sha256": "2a4a9ce6c06358d5dff122c191cddd11dea16ae110ab3ddf3ce534564470e12d",
+          "strip": 1
+        }
+      ]
+    },
+    {
       "id": "sdcc",
       "version": "4.6.0",
       "revision": 1,

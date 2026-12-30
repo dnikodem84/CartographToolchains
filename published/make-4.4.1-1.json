@@ -1,0 +1,25 @@
+{
+  "id": "make",
+  "version": "4.4.1",
+  "revision": 1,
+  "channel": "stable",
+  "upstream": "https://ftp.gnu.org/gnu/make/make-4.4.1.tar.gz",
+  "sources": [
+    {
+      "name": "GNU Make",
+      "version": "4.4.1",
+      "licence": "GPL-3.0-or-later",
+      "url": "https://ftp.gnu.org/gnu/make/make-4.4.1.tar.gz",
+      "sha256": "dd16fb1d67bfab79a72f5e8390735c49e3e8e70b4945a15ab1f81ddb78658fb3"
+    }
+  ],
+  "files": [
+    {
+      "platform": "win32-x64",
+      "url": "https://github.com/dnikodem84/CartographToolchains/releases/download/make-4.4.1-1/make-4.4.1-win32-x64.tar.gz",
+      "size": 157777,
+      "sha256": "2a4a9ce6c06358d5dff122c191cddd11dea16ae110ab3ddf3ce534564470e12d",
+      "strip": 1
+    }
+  ]
+}
