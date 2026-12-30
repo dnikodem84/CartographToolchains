@@ -32,6 +32,7 @@ case "${platform}" in
     ;;
   win32-*)
     link_flags="-static"
+    export PATH="${source_directory}/bin:${source_directory}/support/cpp:${PATH}"
     jobs="$(nproc)"
     ;;
   *)

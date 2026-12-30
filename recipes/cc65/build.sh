@@ -31,8 +31,8 @@ case "${platform}" in
     jobs="$(nproc)"
     ;;
   win32-*)
-    link_flags="-static"
-    make_options+=("EXE_SUFFIX=.exe")
+    link_flags="-static -Wl,--stack,16777216"
+    make_options+=("EXE_SUFFIX=.exe" "USER_CFLAGS=-std=gnu17 -fno-strict-aliasing -fwrapv")
     jobs="$(nproc)"
     ;;
   *)

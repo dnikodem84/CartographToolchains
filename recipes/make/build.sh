@@ -32,7 +32,7 @@ mkdir -p "${source_directory}" "${package_directory}/bin" "${output_directory}"
 tar -xzf "${sources_directory}/make-${version}.tar.gz" -C "${source_directory}" --strip-components=1
 
 cd "${source_directory}"
-./configure --without-guile --disable-nls --disable-dependency-tracking LDFLAGS="-static"
+./configure --without-guile --disable-nls --disable-dependency-tracking CFLAGS="-O2 -std=gnu17" LDFLAGS="-static"
 make -j "${jobs}"
 cp make.exe "${package_directory}/bin/"
 strip "${package_directory}/bin/make.exe"

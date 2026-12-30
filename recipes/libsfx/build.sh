@@ -74,7 +74,7 @@ for program in superfamicheck superfamiconv; do
   fi
   cmake -S "${program_source}" -B "${work_directory}/${program}" \
     ${cmake_options[@]+"${cmake_options[@]}"} \
-    -DCMAKE_BUILD_TYPE=MinSizeRel \
+    -DCMAKE_BUILD_TYPE=RelWithDebInfo \
     -DCMAKE_EXE_LINKER_FLAGS="${link_flags}" \
     -DFETCHCONTENT_FULLY_DISCONNECTED=ON \
     -DFETCHCONTENT_SOURCE_DIR_FMT="${fmt_source}"
@@ -86,7 +86,7 @@ make -C "${brrtools_source}" CC="${compiler}" FLAGS="--std=c99 -Wall -O3 ${link_
 cp "${brrtools_source}/bin/brr_encoder${executable_suffix}" "${brrtools_source}/bin/brr_decoder${executable_suffix}" \
   "${brrtools_source}/bin/spc_decoder${executable_suffix}" "${package_directory}/bin/"
 
-make -C "${lz4_source}/programs" -j "${jobs}" CC="${compiler}" LDFLAGS="${link_flags}" lz4
+LDFLAGS="${link_flags}" make -C "${lz4_source}/programs" -j "${jobs}" CC="${compiler}" lz4
 cp "${lz4_source}/programs/lz4${executable_suffix}" "${package_directory}/bin/"
 
 strip "${package_directory}"/bin/*
