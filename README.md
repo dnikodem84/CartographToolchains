@@ -37,6 +37,7 @@ Archives are `.tar.gz` or `.zip`. Each unpacks into one top folder. Tool archive
 
 | Id | Contents | Platforms | Source |
 |---|---|---|---|
+| `busybox` | BusyBox for Windows FRP-6354: `busybox.exe`, with copies named `sh.exe`, `bash.exe` and 38 utilities listed in `recipes/busybox/applets.txt` | Windows x64 | `recipes/busybox` |
 | `cc65` | cc65 2.19: compiler, assembler, linker, target libraries | macOS arm64 and x64, Linux x64 and arm64, Windows x64 | `recipes/cc65` |
 | `devkitsms` | devkitSMS at commit `57927e3`: `makesms`, `makecvmc`, `ihx2sms`, `folder2c`, `assets2banks.py`, libraries, headers, examples | macOS arm64 and x64, Linux x64 and arm64, Windows x64 | `recipes/devkitsms` |
 | `libsfx` | libSFX at commit `61b3ea9`: `ca65`, `ld65`, `superfamiconv`, `superfamicheck`, `brr_encoder`, `brr_decoder`, `spc_decoder`, `lz4`, `make_breakpoints`, `libSFX.make`, include files, examples | macOS arm64 and x64, Linux x64 and arm64, Windows x64 | `recipes/libsfx` |
@@ -62,7 +63,9 @@ libSFX has no release tag. The recipe pins one commit; the version is the commit
 
 `temurin-jre` is not built or copied here. The manifest lists the release archives of [adoptium/temurin21-binaries](https://github.com/adoptium/temurin21-binaries) by address, size and SHA-256. Entries of this kind have no `revision`. `strip` is 3 on macOS and 1 elsewhere; after stripping, `bin/java` is at the top.
 
-`make` is built for Windows only. macOS and Linux supply their own. `make.exe` runs recipe lines with `sh.exe` when one is on `PATH`, otherwise with `cmd.exe`. Makefiles that call `rm`, `mkdir -p` or shell scripts need a POSIX shell and core utilities, which this archive does not hold.
+`make` is built for Windows only. macOS and Linux supply their own. `make.exe` runs recipe lines with `sh.exe` when one is on `PATH`, otherwise with `cmd.exe`. Makefiles that call `rm`, `mkdir -p` or shell scripts need a POSIX shell and core utilities. `busybox` supplies them.
+
+`busybox` is built for Windows only, from [rmyorston/busybox-w32](https://github.com/rmyorston/busybox-w32) with its `mingw64u_defconfig`. `sh.exe` and `bash.exe` are BusyBox `ash` with part of the Bash syntax. Bash arrays are not supported; `make_breakpoints` in `libsfx` uses them. BusyBox holds its own `make` applet, which is not GNU Make. Set `BB_OVERRIDE_APPLETS=make` so that its shell runs `make.exe` from `PATH`.
 
 ## SDKs
 
@@ -155,6 +158,8 @@ Each archive holds the licence texts of its contents under `share/licenses/` and
 | lz4 library | BSD-2-Clause |
 | sjasm | zlib-style licence |
 | GNU Make | GPL-3.0-or-later |
+| BusyBox for Windows | GPL-2.0-only |
+| BusyBox for Windows icons | CC-BY-SA-3.0-US |
 | convsym, bintos, xgmtool | MIT |
 
 Source for every binary: the addresses in `recipes/<id>/versions.json`, plus the patches and build script in the same folder at the release tag.
