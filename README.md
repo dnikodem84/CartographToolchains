@@ -37,17 +37,17 @@ Archives are `.tar.gz` or `.zip`. Each unpacks into one top folder. Tool archive
 
 | Id | Contents | Platforms | Source |
 |---|---|---|---|
-| `cc65` | cc65 2.19: compiler, assembler, linker, target libraries | macOS arm64 and x64, Linux x64 and arm64 | `recipes/cc65` |
-| `devkitsms` | devkitSMS at commit `57927e3`: `makesms`, `makecvmc`, `ihx2sms`, `folder2c`, `assets2banks.py`, libraries, headers, examples | macOS arm64 and x64, Linux x64 and arm64 | `recipes/devkitsms` |
+| `cc65` | cc65 2.19: compiler, assembler, linker, target libraries | macOS arm64 and x64, Linux x64 and arm64, Windows x64 | `recipes/cc65` |
+| `devkitsms` | devkitSMS at commit `57927e3`: `makesms`, `makecvmc`, `ihx2sms`, `folder2c`, `assets2banks.py`, libraries, headers, examples | macOS arm64 and x64, Linux x64 and arm64, Windows x64 | `recipes/devkitsms` |
 | `m68k-elf-gcc` | GCC 13.2.0 (C, LTO, 68000 `libgcc`), binutils 2.40 | macOS arm64 and x64, Linux x64 and arm64 | `recipes/m68k-elf-gcc` |
-| `sdcc` | SDCC 4.6.0: compiler, assemblers, linkers, `sdar`, `makebin`, libraries for `z80` and `sm83` | macOS arm64 and x64, Linux x64 and arm64 | `recipes/sdcc` |
+| `sdcc` | SDCC 4.6.0: compiler, assemblers, linkers, `sdar`, `makebin`, libraries for `z80` and `sm83` | macOS arm64 and x64, Linux x64 and arm64, Windows x64 | `recipes/sdcc` |
 | `sgdk-tools` | `sjasm`, `bintos`, `convsym`, `xgmtool` from SGDK 2.11 | macOS arm64 and x64, Linux x64 and arm64 | `recipes/sgdk-tools` |
 
 GCC 13.2.0 matches the compiler in SGDK 2.11. `lib/libmd.a` in SGDK holds LTO objects compressed with Zstandard. GCC rejects LTO objects from another release series, and reads them only when built with Zstandard.
 
 GMP, MPFR, MPC and Zstandard are linked statically. One patch from the GCC 13 release branch is applied (PR 111632, build failure with current libc++).
 
-SGDK's Windows release includes its own compiler. No Windows build is made here.
+SGDK's source tree includes its Windows compiler and tools. `m68k-elf-gcc` and `sgdk-tools` have no Windows build here.
 
 cc65 reads its libraries, headers and linker configurations from `CC65_HOME`. Set `CC65_HOME` to `share/cc65` inside the unpacked archive.
 
@@ -82,7 +82,7 @@ SGDK resource tools need a Java runtime. None is listed here.
 
 | Workflow | Trigger | Action |
 |---|---|---|
-| Build tool | Manual | Builds one recipe version on 4 platforms, runs its smoke test, optionally publishes a release on channel `stable` and updates the manifest |
+| Build tool | Manual | Builds one recipe version on each platform listed in its `versions.json`, runs its smoke test, optionally publishes a release on channel `stable` and updates the manifest |
 | Build SGDK | Manual | Builds `libmd.a` and `libmd_debug.a` from a chosen SGDK repository and ref, optionally publishes on channel `fork` |
 | Track upstream | Daily, 05:17 UTC | Records new GBDK-2020, PVSnesLib and SGDK versions on channel `stable` |
 | Set channel | Manual | Moves one version between `candidate` and `stable` |
@@ -90,7 +90,7 @@ SGDK resource tools need a Java runtime. None is listed here.
 
 Build SGDK reads repository variables `SGDK_FORK_REPOSITORY` and `SGDK_FORK_REF` when its inputs are empty.
 
-Linux builds run in a `manylinux_2_28` container. Minimum glibc: 2.28. macOS builds target macOS 11.0.
+Linux builds run in a `manylinux_2_28` container. Minimum glibc: 2.28. macOS builds target macOS 11.0. Windows builds run in the MSYS2 UCRT64 environment of the `windows-2025` runner and link statically.
 
 ## Smoke tests
 

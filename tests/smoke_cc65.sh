@@ -14,6 +14,7 @@ mkdir -p "${work_directory}/cc65" "${work_directory}/sample"
 tar -xzf "${archive_path}" -C "${work_directory}/cc65" --strip-components=1
 export CC65_HOME="${work_directory}/cc65/share/cc65"
 tools_bin="${work_directory}/cc65/bin"
+export PATH="${tools_bin}:${PATH}"
 
 cd "${work_directory}/sample"
 cat > sample.c <<'SOURCE'

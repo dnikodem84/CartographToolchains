@@ -20,6 +20,7 @@ stage_directory="${work_directory}/stage"
 package_directory="${work_directory}/${package_name}"
 
 link_flags=""
+make_options=()
 case "${platform}" in
   darwin-*)
     export MACOSX_DEPLOYMENT_TARGET="11.0"
@@ -27,6 +28,11 @@ case "${platform}" in
     ;;
   linux-*)
     link_flags="-static-libgcc"
+    jobs="$(nproc)"
+    ;;
+  win32-*)
+    link_flags="-static"
+    make_options+=("EXE_SUFFIX=.exe")
     jobs="$(nproc)"
     ;;
   *)
@@ -43,9 +49,9 @@ for archive in "${sources_directory}"/*.tar.gz; do
 done
 
 cd "${source_directory}"
-make -j "${jobs}" PREFIX="${install_prefix}" LDFLAGS="${link_flags}" bin
-make -j "${jobs}" PREFIX="${install_prefix}" lib
-make PREFIX="${install_prefix}" DESTDIR="${stage_directory}" install
+make -j "${jobs}" PREFIX="${install_prefix}" LDFLAGS="${link_flags}" ${make_options[@]+"${make_options[@]}"} bin
+make -j "${jobs}" PREFIX="${install_prefix}" ${make_options[@]+"${make_options[@]}"} lib
+make PREFIX="${install_prefix}" DESTDIR="${stage_directory}" ${make_options[@]+"${make_options[@]}"} install
 
 mv "${stage_directory}${install_prefix}" "${package_directory}"
 rm -rf "${package_directory}/share/doc"

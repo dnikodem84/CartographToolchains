@@ -30,6 +30,10 @@ case "${platform}" in
     link_flags="-static-libgcc -static-libstdc++"
     jobs="$(nproc)"
     ;;
+  win32-*)
+    link_flags="-static"
+    jobs="$(nproc)"
+    ;;
   *)
     echo "Platform ${platform} not supported." >&2
     exit 2

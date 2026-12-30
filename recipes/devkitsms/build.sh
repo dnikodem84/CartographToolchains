@@ -19,12 +19,17 @@ source_directory="${work_directory}/source"
 package_directory="${work_directory}/${package_name}"
 
 link_options=()
+compiler="cc"
 case "${platform}" in
   darwin-*)
     export MACOSX_DEPLOYMENT_TARGET="11.0"
     ;;
   linux-*)
     link_options+=("-static-libgcc")
+    ;;
+  win32-*)
+    link_options+=("-static")
+    compiler="gcc"
     ;;
   *)
     echo "Platform ${platform} not supported." >&2
@@ -42,7 +47,7 @@ done
 tools_directory="${source_directory}/tools"
 for tool in makesms makecvmc legacy/ihx2sms legacy/folder2c; do
   name="$(basename "${tool}")"
-  cc -O2 -o "${package_directory}/bin/${name}" "${tools_directory}/${tool}/src/${name}.c" \
+  "${compiler}" -O2 -o "${package_directory}/bin/${name}" "${tools_directory}/${tool}/src/${name}.c" \
     ${link_options[@]+"${link_options[@]}"}
 done
 strip "${package_directory}"/bin/*
