@@ -28,6 +28,16 @@ def collect_tools():
             "channel": record["channel"],
             "files": record["files"],
         })
+    for path in sorted((REPOSITORY_ROOT / "tools").glob("*.json")):
+        definition = json.loads(path.read_text())
+        for entry in definition["versions"]:
+            tools.append({
+                "id": definition["id"],
+                "version": entry["version"],
+                "upstream": definition["upstream"],
+                "channel": entry["channel"],
+                "files": entry["files"],
+            })
     tools.sort(key=lambda tool: (tool["id"], [-part for part in version_key(tool["version"])]))
     return tools
 

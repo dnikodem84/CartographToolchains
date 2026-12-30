@@ -20,14 +20,16 @@ def main():
             record["channel"] = arguments.channel
             path.write_text(json.dumps(record, indent=2) + "\n")
             changed += 1
-    sdk_path = REPOSITORY_ROOT / "sdks" / f"{arguments.identifier}.json"
-    if sdk_path.exists():
-        definition = json.loads(sdk_path.read_text())
+    for folder in ("sdks", "tools"):
+        definition_path = REPOSITORY_ROOT / folder / f"{arguments.identifier}.json"
+        if not definition_path.exists():
+            continue
+        definition = json.loads(definition_path.read_text())
         for entry in definition["versions"]:
             if entry["version"] == arguments.version:
                 entry["channel"] = arguments.channel
                 changed += 1
-        sdk_path.write_text(json.dumps(definition, indent=2) + "\n")
+        definition_path.write_text(json.dumps(definition, indent=2) + "\n")
     if changed == 0:
         raise SystemExit(f"{arguments.identifier} {arguments.version} not found.")
     print(f"{arguments.identifier} {arguments.version}: channel {arguments.channel}")

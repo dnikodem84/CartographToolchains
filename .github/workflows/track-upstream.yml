@@ -14,7 +14,7 @@ concurrency:
 
 jobs:
   sdks:
-    name: SDK releases
+    name: Upstream releases
     runs-on: ubuntu-24.04
     permissions:
       contents: write
@@ -35,6 +35,6 @@ jobs:
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add sdks toolchains.json
-          git commit --message "Record new upstream SDK versions"
+          git add sdks tools toolchains.json
+          git commit --message "Record new upstream versions"
           git push

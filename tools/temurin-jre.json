@@ -1,0 +1,66 @@
+{
+  "id": "temurin-jre",
+  "upstream": "https://github.com/adoptium/temurin21-binaries",
+  "tracking": {
+    "type": "github-release",
+    "repository": "adoptium/temurin21-binaries",
+    "version_pattern": "^jdk-(\\d+(?:\\.\\d+)*\\+\\d+)$",
+    "strip": {
+      "darwin-arm64": 3,
+      "darwin-x64": 3,
+      "linux-x64": 1,
+      "linux-arm64": 1,
+      "win32-x64": 1
+    },
+    "assets": {
+      "darwin-arm64": "^OpenJDK21U-jre_aarch64_mac_hotspot_[0-9._]+\\.tar\\.gz$",
+      "darwin-x64": "^OpenJDK21U-jre_x64_mac_hotspot_[0-9._]+\\.tar\\.gz$",
+      "linux-x64": "^OpenJDK21U-jre_x64_linux_hotspot_[0-9._]+\\.tar\\.gz$",
+      "linux-arm64": "^OpenJDK21U-jre_aarch64_linux_hotspot_[0-9._]+\\.tar\\.gz$",
+      "win32-x64": "^OpenJDK21U-jre_x64_windows_hotspot_[0-9._]+\\.zip$"
+    }
+  },
+  "versions": [
+    {
+      "version": "21.0.13.1+2",
+      "channel": "stable",
+      "files": [
+        {
+          "platform": "darwin-arm64",
+          "url": "https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jre_aarch64_mac_hotspot_21.0.13.1_2.tar.gz",
+          "size": 47946379,
+          "sha256": "848feb1906c7de79de4f8391636042193fbd46eff86e26299506c4656f62c260",
+          "strip": 3
+        },
+        {
+          "platform": "darwin-x64",
+          "url": "https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jre_x64_mac_hotspot_21.0.13.1_2.tar.gz",
+          "size": 41907486,
+          "sha256": "10cee6ba4cd83fd4613a3f0bb3ef9dddd68c68d5f3ccfcc7e456707c9e1eafe0",
+          "strip": 3
+        },
+        {
+          "platform": "linux-x64",
+          "url": "https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jre_x64_linux_hotspot_21.0.13.1_2.tar.gz",
+          "size": 52190567,
+          "sha256": "18f44fab9065217f3ba61d0eef8a7b5f3c3713aa7293001b0d4ac10ede3850f0",
+          "strip": 1
+        },
+        {
+          "platform": "linux-arm64",
+          "url": "https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jre_aarch64_linux_hotspot_21.0.13.1_2.tar.gz",
+          "size": 51283573,
+          "sha256": "52bc58323d9266538a6361a3cf8365fc1186dd9510d7f33f623681c4aabb7e72",
+          "strip": 1
+        },
+        {
+          "platform": "win32-x64",
+          "url": "https://github.com/adoptium/temurin21-binaries/releases/download/jdk-21.0.13.1%2B2/OpenJDK21U-jre_x64_windows_hotspot_21.0.13.1_2.zip",
+          "size": 49108427,
+          "sha256": "e15ee1e54a5a3b38027a09cedfa87bc3348d7dd3ce50866dd3d9671d7fffc6c1",
+          "strip": 1
+        }
+      ]
+    }
+  ]
+}

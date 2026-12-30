@@ -26,8 +26,8 @@ Each binary covers a platform that the SDK's own project does not publish. SDK r
 |---|---|
 | `platform` | `darwin-arm64`, `darwin-x64`, `linux-x64`, `linux-arm64`, `win32-x64` |
 | `channel` | `stable`, `candidate` or `fork` |
-| `revision` | Build number of one upstream version. Rises when the build script or a patch changes. |
-| `upstream` | Address of the main source archive |
+| `revision` | Tools built here: build number of one upstream version. Rises when the build script or a patch changes. |
+| `upstream` | Tools built here: address of the main source archive. Tools listed by upstream address: address of the upstream project. |
 | `source` | SDK entries built here: address of the source commit |
 | `strip` | Leading path components to drop when unpacking |
 
@@ -44,6 +44,7 @@ Archives are `.tar.gz` or `.zip`. Each unpacks into one top folder. Tool archive
 | `m68k-elf-gcc` | GCC 13.2.0 (C, LTO, 68000 `libgcc`), binutils 2.40 | macOS arm64 and x64, Linux x64 and arm64 | `recipes/m68k-elf-gcc` |
 | `sdcc` | SDCC 4.6.0: compiler, assemblers, linkers, `sdar`, `makebin`, libraries for `z80` and `sm83` | macOS arm64 and x64, Linux x64 and arm64, Windows x64 | `recipes/sdcc` |
 | `sgdk-tools` | `sjasm`, `bintos`, `convsym`, `xgmtool` from SGDK 2.11 | macOS arm64 and x64, Linux x64 and arm64 | `recipes/sgdk-tools` |
+| `temurin-jre` | Eclipse Temurin 21 Java runtime | macOS arm64 and x64, Linux x64 and arm64, Windows x64 | Upstream release archives, `tools/temurin-jre.json` |
 
 GCC 13.2.0 matches the compiler in SGDK 2.11. `lib/libmd.a` in SGDK holds LTO objects compressed with Zstandard. GCC rejects LTO objects from another release series, and reads them only when built with Zstandard.
 
@@ -59,6 +60,8 @@ devkitSMS has no release tag newer than v1.2 (2022). The recipe pins one commit;
 
 libSFX has no release tag. The recipe pins one commit; the version is the commit date. Each program is built from the commit that libSFX pins as a submodule. `ca65` and `ld65` come from cc65 commit `cc3c40c`, not from cc65 2.19. One patch changes `libSFX.make` to read programs from `bin/`. Projects need GNU `make`.
 
+`temurin-jre` is not built or copied here. The manifest lists the release archives of [adoptium/temurin21-binaries](https://github.com/adoptium/temurin21-binaries) by address, size and SHA-256. Entries of this kind have no `revision`. `strip` is 3 on macOS and 1 elsewhere; after stripping, `bin/java` is at the top.
+
 `make` is built for Windows only. macOS and Linux supply their own. `make.exe` runs recipe lines with `sh.exe` when one is on `PATH`, otherwise with `cmd.exe`. Makefiles that call `rm`, `mkdir -p` or shell scripts need a POSIX shell and core utilities, which this archive does not hold.
 
 ## SDKs
@@ -69,7 +72,7 @@ libSFX has no release tag. The recipe pins one commit; the version is the commit
 | `pvsneslib` | [alekmaul/pvsneslib](https://github.com/alekmaul/pvsneslib) | Release archives: macOS arm64, Linux x64, Windows x64 |
 | `sgdk` | [Stephane-D/SGDK](https://github.com/Stephane-D/SGDK) | Source archive of release tag |
 
-SGDK resource tools need a Java runtime. None is listed here.
+SGDK resource tools need a Java runtime. `temurin-jre` under `tools` supplies one.
 
 ## Layout
 
@@ -79,10 +82,11 @@ SGDK resource tools need a Java runtime. None is listed here.
 | `recipes/<id>/build.sh` | Build script |
 | `recipes/<id>/patches/<version>/` | Patches applied to upstream source |
 | `sdks/<id>.json` | Upstream SDK versions and tracking rules |
+| `tools/<id>.json` | Tools listed by upstream address: versions and tracking rules |
 | `published/<tag>.json` | Record of each tool release |
 | `scripts/` | Source fetch, manifest and release scripts |
 | `tests/` | Smoke tests |
-| `toolchains.json` | Manifest, generated from `published/` and `sdks/` |
+| `toolchains.json` | Manifest, generated from `published/`, `tools/` and `sdks/` |
 
 ## Workflows
 
@@ -90,7 +94,7 @@ SGDK resource tools need a Java runtime. None is listed here.
 |---|---|---|
 | Build tool | Manual | Builds one recipe version on each platform listed in its `versions.json`, runs its smoke test, optionally publishes a release on channel `stable` and updates the manifest |
 | Build SGDK | Manual | Builds `libmd.a` and `libmd_debug.a` from a chosen SGDK repository and ref, optionally publishes on channel `fork` |
-| Track upstream | Daily, 05:17 UTC | Records new GBDK-2020, PVSnesLib and SGDK versions on channel `stable` |
+| Track upstream | Daily, 05:17 UTC | Records new GBDK-2020, PVSnesLib, SGDK and Temurin JRE versions on channel `stable` |
 | Set channel | Manual | Moves one version between `candidate` and `stable` |
 | Check | Push, pull request | Verifies that `toolchains.json` matches its inputs; lints scripts |
 

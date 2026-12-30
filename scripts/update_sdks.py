@@ -91,7 +91,10 @@ def update(path, channel):
             print(f"{definition['id']}: measuring {url}", flush=True)
             measured[url] = measure(url)
         size, sha256 = measured[url]
-        files.append({"platform": platform, "url": url, "size": size, "sha256": sha256, "strip": tracking["strip"]})
+        strip = tracking["strip"]
+        if isinstance(strip, dict):
+            strip = strip[platform]
+        files.append({"platform": platform, "url": url, "size": size, "sha256": sha256, "strip": strip})
     definition["versions"].insert(0, {"version": version, "channel": channel, "files": files})
     path.write_text(json.dumps(definition, indent=2) + "\n")
     print(f"{definition['id']}: recorded {version} on channel {channel}")
@@ -99,12 +102,13 @@ def update(path, channel):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Record new upstream SDK versions in sdks/*.json.")
+    parser = argparse.ArgumentParser(description="Record new upstream versions in sdks/*.json and tools/*.json.")
     parser.add_argument("--channel", default="stable", choices=["candidate", "stable"])
     parser.add_argument("identifiers", nargs="*")
     arguments = parser.parse_args()
     changed = False
-    for path in sorted((REPOSITORY_ROOT / "sdks").glob("*.json")):
+    paths = sorted((REPOSITORY_ROOT / "sdks").glob("*.json")) + sorted((REPOSITORY_ROOT / "tools").glob("*.json"))
+    for path in paths:
         if arguments.identifiers and path.stem not in arguments.identifiers:
             continue
         changed = update(path, arguments.channel) or changed
