@@ -92,6 +92,50 @@
       ]
     },
     {
+      "id": "libsfx",
+      "version": "2026.07.04",
+      "revision": 1,
+      "upstream": "https://github.com/Optiroc/libSFX/archive/61b3ea97e398333c1b7a6f62a53f1112fdfb6070.tar.gz",
+      "channel": "stable",
+      "files": [
+        {
+          "platform": "darwin-arm64",
+          "url": "https://github.com/dnikodem84/CartographToolchains/releases/download/libsfx-2026.07.04-1/libsfx-2026.07.04-darwin-arm64.tar.gz",
+          "size": 976396,
+          "sha256": "5e1374910189f05e266876cd15b9f1a5ba45e97905dba2f49d718da7776b30ed",
+          "strip": 1
+        },
+        {
+          "platform": "darwin-x64",
+          "url": "https://github.com/dnikodem84/CartographToolchains/releases/download/libsfx-2026.07.04-1/libsfx-2026.07.04-darwin-x64.tar.gz",
+          "size": 1032783,
+          "sha256": "eddf25323fb80b582230c22798db5d856ec6f5b37ceb552d831e4ae2d5a373aa",
+          "strip": 1
+        },
+        {
+          "platform": "linux-x64",
+          "url": "https://github.com/dnikodem84/CartographToolchains/releases/download/libsfx-2026.07.04-1/libsfx-2026.07.04-linux-x64.tar.gz",
+          "size": 1899572,
+          "sha256": "9248b4ef26af9d5590e5e2bf8cf9e3e150275461e8a6b0462d2b12a924b668b3",
+          "strip": 1
+        },
+        {
+          "platform": "linux-arm64",
+          "url": "https://github.com/dnikodem84/CartographToolchains/releases/download/libsfx-2026.07.04-1/libsfx-2026.07.04-linux-arm64.tar.gz",
+          "size": 1847473,
+          "sha256": "5456087c7622ca11f0008e6f4b7da80f740a4e2a3754fadcc95342fd2e76dd94",
+          "strip": 1
+        },
+        {
+          "platform": "win32-x64",
+          "url": "https://github.com/dnikodem84/CartographToolchains/releases/download/libsfx-2026.07.04-1/libsfx-2026.07.04-win32-x64.tar.gz",
+          "size": 1954297,
+          "sha256": "a91985083001806fe2684803d1a55554007b2dd8208cb048aff75a6e05462e93",
+          "strip": 1
+        }
+      ]
+    },
+    {
       "id": "m68k-elf-gcc",
       "version": "13.2.0",
       "revision": 1,

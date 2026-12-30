@@ -1,0 +1,95 @@
+{
+  "id": "libsfx",
+  "version": "2026.07.04",
+  "revision": 1,
+  "channel": "stable",
+  "upstream": "https://github.com/Optiroc/libSFX/archive/61b3ea97e398333c1b7a6f62a53f1112fdfb6070.tar.gz",
+  "sources": [
+    {
+      "name": "libSFX",
+      "version": "61b3ea97e398333c1b7a6f62a53f1112fdfb6070",
+      "licence": "MIT",
+      "url": "https://github.com/Optiroc/libSFX/archive/61b3ea97e398333c1b7a6f62a53f1112fdfb6070.tar.gz",
+      "sha256": "40d33f6c11e8a49d1745f291df345ecc69f2895e3db35c9d3d983e9971fad0f7"
+    },
+    {
+      "name": "cc65",
+      "version": "cc3c40c54e51b2d9a22b63c85c418a2b11763377",
+      "licence": "Zlib",
+      "url": "https://github.com/cc65/cc65/archive/cc3c40c54e51b2d9a22b63c85c418a2b11763377.tar.gz",
+      "sha256": "35d7eb657cb89f5b75f3cbab9c596fbcc4e785c4f49a99a2568c0ded56db3125"
+    },
+    {
+      "name": "SuperFamicheck",
+      "version": "e99dcbf0c25500d1be3b5f738373daa76f3866d3",
+      "licence": "MIT",
+      "url": "https://github.com/Optiroc/SuperFamicheck/archive/e99dcbf0c25500d1be3b5f738373daa76f3866d3.tar.gz",
+      "sha256": "797b9e76d4ce6622112ddd94ea0a1d087d3390e6a619faa0f387a3997ef8b374"
+    },
+    {
+      "name": "SuperFamiconv",
+      "version": "d903daf1b74c9ec6db7949fe62af2f0b58bdc23b",
+      "licence": "MIT",
+      "url": "https://github.com/Optiroc/SuperFamiconv/archive/d903daf1b74c9ec6db7949fe62af2f0b58bdc23b.tar.gz",
+      "sha256": "82acaad69f2ccf449c3c60498665f4f98a2bf593733918f3b738d1622814aec9"
+    },
+    {
+      "name": "fmt",
+      "version": "12.1.0",
+      "licence": "MIT",
+      "url": "https://github.com/fmtlib/fmt/archive/407c905e45ad75fc29bf0f9bb7c5c2fd3475976f.tar.gz",
+      "sha256": "2bc1fe4a5b6d5d6a614239b4ca1d520e66e152a02d3d262684d26dfd6ab3438a"
+    },
+    {
+      "name": "BRRtools",
+      "version": "5b809f171d6a8fe436f09cd883f26994e58feb35",
+      "licence": "Freeware notice in README.md",
+      "url": "https://github.com/Optiroc/BRRtools/archive/5b809f171d6a8fe436f09cd883f26994e58feb35.tar.gz",
+      "sha256": "fb555120b1d690352caf0b8ce26b5c2405da65f79fa3ca665437f6603d7719a7"
+    },
+    {
+      "name": "lz4",
+      "version": "ebb370ca83af193212df4dcbadcc5d87bc0de2f0",
+      "licence": "GPL-2.0-or-later (program), BSD-2-Clause (library)",
+      "url": "https://github.com/lz4/lz4/archive/ebb370ca83af193212df4dcbadcc5d87bc0de2f0.tar.gz",
+      "sha256": "eb1a93e934d4fd29df6e2061ba0bf447568561764d758f4a5662c0e29370ffa9"
+    }
+  ],
+  "files": [
+    {
+      "platform": "darwin-arm64",
+      "url": "https://github.com/dnikodem84/CartographToolchains/releases/download/libsfx-2026.07.04-1/libsfx-2026.07.04-darwin-arm64.tar.gz",
+      "size": 976396,
+      "sha256": "5e1374910189f05e266876cd15b9f1a5ba45e97905dba2f49d718da7776b30ed",
+      "strip": 1
+    },
+    {
+      "platform": "darwin-x64",
+      "url": "https://github.com/dnikodem84/CartographToolchains/releases/download/libsfx-2026.07.04-1/libsfx-2026.07.04-darwin-x64.tar.gz",
+      "size": 1032783,
+      "sha256": "eddf25323fb80b582230c22798db5d856ec6f5b37ceb552d831e4ae2d5a373aa",
+      "strip": 1
+    },
+    {
+      "platform": "linux-x64",
+      "url": "https://github.com/dnikodem84/CartographToolchains/releases/download/libsfx-2026.07.04-1/libsfx-2026.07.04-linux-x64.tar.gz",
+      "size": 1899572,
+      "sha256": "9248b4ef26af9d5590e5e2bf8cf9e3e150275461e8a6b0462d2b12a924b668b3",
+      "strip": 1
+    },
+    {
+      "platform": "linux-arm64",
+      "url": "https://github.com/dnikodem84/CartographToolchains/releases/download/libsfx-2026.07.04-1/libsfx-2026.07.04-linux-arm64.tar.gz",
+      "size": 1847473,
+      "sha256": "5456087c7622ca11f0008e6f4b7da80f740a4e2a3754fadcc95342fd2e76dd94",
+      "strip": 1
+    },
+    {
+      "platform": "win32-x64",
+      "url": "https://github.com/dnikodem84/CartographToolchains/releases/download/libsfx-2026.07.04-1/libsfx-2026.07.04-win32-x64.tar.gz",
+      "size": 1954297,
+      "sha256": "a91985083001806fe2684803d1a55554007b2dd8208cb048aff75a6e05462e93",
+      "strip": 1
+    }
+  ]
+}
