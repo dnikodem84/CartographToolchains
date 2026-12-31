@@ -21,6 +21,7 @@ stage_directory="${work_directory}/stage"
 package_directory="${work_directory}/${package_name}"
 
 link_flags=""
+configure_options=()
 case "${platform}" in
   darwin-*)
     export MACOSX_DEPLOYMENT_TARGET="11.0"
@@ -33,6 +34,7 @@ case "${platform}" in
   win32-*)
     link_flags="-static"
     export PATH="${source_directory}/support/cpp/gcc:${PATH}"
+    configure_options+=('sdccconf_h_dir_separator=\\')
     jobs="$(nproc)"
     ;;
   *)
@@ -59,7 +61,7 @@ cd "${source_directory}"
   --disable-pdk13-port --disable-pdk14-port --disable-pdk15-port \
   --disable-mos6502-port --disable-mos65c02-port --disable-f8-port --disable-f8l-port \
   --disable-ucsim --disable-sdcdb --disable-non-free --without-zstd \
-  CPPFLAGS="-I${boost_directory}" LDFLAGS="${link_flags}"
+  CPPFLAGS="-I${boost_directory}" LDFLAGS="${link_flags}" ${configure_options[@]+"${configure_options[@]}"}
 case "${platform}" in
   win32-*)
     make -j "${jobs}" sdcc-libs
