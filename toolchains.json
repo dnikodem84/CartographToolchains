@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "serial": 2,
+  "serial": 3,
   "tools": [
     {
       "id": "busybox",
@@ -446,6 +446,9 @@
             "linux-x64",
             "linux-arm64"
           ]
+        },
+        {
+          "id": "temurin-jre"
         }
       ],
       "files": [
@@ -510,6 +513,9 @@
             "linux-x64",
             "linux-arm64"
           ]
+        },
+        {
+          "id": "temurin-jre"
         }
       ],
       "files": [

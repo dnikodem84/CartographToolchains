@@ -37,6 +37,9 @@
             "linux-x64",
             "linux-arm64"
           ]
+        },
+        {
+          "id": "temurin-jre"
         }
       ],
       "files": [
