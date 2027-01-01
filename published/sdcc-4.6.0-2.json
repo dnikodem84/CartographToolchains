@@ -1,0 +1,60 @@
+{
+  "id": "sdcc",
+  "version": "4.6.0",
+  "revision": 2,
+  "channel": "stable",
+  "upstream": "https://downloads.sourceforge.net/project/sdcc/sdcc/4.6.0/sdcc-src-4.6.0.tar.bz2",
+  "sources": [
+    {
+      "name": "sdcc",
+      "version": "4.6.0",
+      "licence": "GPL-2.0-or-later (compiler), GPL-3.0-or-later (sdbinutils), GPL-2.0-or-later with linking exception (libraries)",
+      "url": "https://downloads.sourceforge.net/project/sdcc/sdcc/4.6.0/sdcc-src-4.6.0.tar.bz2",
+      "sha256": "5fd6a93e5997ce01756868fe35e441095cfb637894a80c262514a634094973b6"
+    },
+    {
+      "name": "boost",
+      "version": "1.87.0",
+      "licence": "BSL-1.0",
+      "url": "https://archives.boost.io/release/1.87.0/source/boost_1_87_0.tar.bz2",
+      "sha256": "af57be25cb4c4f4b413ed692fe378affb4352ea50fbe294a11ef548f4d527d89"
+    }
+  ],
+  "files": [
+    {
+      "platform": "darwin-arm64",
+      "url": "https://github.com/dnikodem84/CartographToolchains/releases/download/sdcc-4.6.0-2/sdcc-4.6.0-darwin-arm64.tar.gz",
+      "size": 8027729,
+      "sha256": "5a26fda4d9e3c87afadd8da059caad630f49099d3754a6e958f2229d98081e3a",
+      "strip": 1
+    },
+    {
+      "platform": "darwin-x64",
+      "url": "https://github.com/dnikodem84/CartographToolchains/releases/download/sdcc-4.6.0-2/sdcc-4.6.0-darwin-x64.tar.gz",
+      "size": 8503170,
+      "sha256": "222e5952b0024089da27b4f6b66ad38949e0870bbf7a9c88b6f2c472ec8b9934",
+      "strip": 1
+    },
+    {
+      "platform": "linux-x64",
+      "url": "https://github.com/dnikodem84/CartographToolchains/releases/download/sdcc-4.6.0-2/sdcc-4.6.0-linux-x64.tar.gz",
+      "size": 11166147,
+      "sha256": "548813404f1fa64489376573dd6567addf1c289a5e6c5d2bae7a6e62bf565eb6",
+      "strip": 1
+    },
+    {
+      "platform": "linux-arm64",
+      "url": "https://github.com/dnikodem84/CartographToolchains/releases/download/sdcc-4.6.0-2/sdcc-4.6.0-linux-arm64.tar.gz",
+      "size": 11965525,
+      "sha256": "ee6ae25bf66700a61d25e0bd669ce6b393db3d8006f0c3da6f5aca4153ea4443",
+      "strip": 1
+    },
+    {
+      "platform": "win32-x64",
+      "url": "https://github.com/dnikodem84/CartographToolchains/releases/download/sdcc-4.6.0-2/sdcc-4.6.0-win32-x64.tar.gz",
+      "size": 12838744,
+      "sha256": "bfdb1454b64884f8f901ab40d956379b022b0ed9cf2813a6d79e9bd5ad6c4089",
+      "strip": 1
+    }
+  ]
+}
