@@ -11,6 +11,7 @@ Each binary covers a platform that the SDK's own project does not publish. SDK r
 ```json
 {
   "format": 1,
+  "serial": 1,
   "tools": [
     { "id": "m68k-elf-gcc", "version": "13.2.0", "revision": 1, "upstream": "https://…", "channel": "stable",
       "files": [ { "platform": "darwin-arm64", "url": "https://…", "size": 0, "sha256": "…", "strip": 1 } ] }
@@ -24,6 +25,8 @@ Each binary covers a platform that the SDK's own project does not publish. SDK r
 
 | Field | Meaning |
 |---|---|
+| `format` | 1. New fields are additive and optional within one format. A removed field or a changed meaning raises `format`. |
+| `serial` | Integer. Rises by one each time the manifest content changes. |
 | `platform` | `darwin-arm64`, `darwin-x64`, `linux-x64`, `linux-arm64`, `win32-x64` |
 | `channel` | `stable`, `candidate` or `fork` |
 | `revision` | Tools built here: build number of one upstream version. Rises when the build script or a patch changes. |
@@ -32,6 +35,26 @@ Each binary covers a platform that the SDK's own project does not publish. SDK r
 | `strip` | Leading path components to drop when unpacking |
 
 Archives are `.tar.gz` or `.zip`. Each unpacks into one top folder. Tool archives hold programs under `bin/`.
+
+### Signed manifest
+
+`toolchains.signed.json` holds the manifest text and an Ed25519 signature over it. Workflows write both files in one commit.
+
+```json
+{ "format": 1, "key": "…", "manifest": "…", "signature": "…" }
+```
+
+| Field | Meaning |
+|---|---|
+| `key` | First 16 hexadecimal digits of the SHA-256 of the public key in DER form |
+| `manifest` | Exact text of `toolchains.json` |
+| `signature` | Base64 of the 64-byte Ed25519 signature over the UTF-8 bytes of `manifest` |
+
+Public key: `keys/manifest-signing.pub.pem`. Private key: Actions secret `MANIFEST_SIGNING_KEY` (PEM). With no public key in the repository, workflows skip signing. With a public key, a missing or different private key fails the workflow.
+
+Check a signature: `python3 scripts/sign_manifest.py --verify`.
+
+The signature covers the path from this repository to the reader. It does not cover a change to the workflows on `main`: a workflow holds the key.
 
 ## Tools
 
@@ -90,6 +113,8 @@ SGDK resource tools need a Java runtime. `temurin-jre` under `tools` supplies on
 | `scripts/` | Source fetch, manifest and release scripts |
 | `tests/` | Smoke tests |
 | `toolchains.json` | Manifest, generated from `published/`, `tools/` and `sdks/` |
+| `toolchains.signed.json` | Manifest text with its signature |
+| `keys/manifest-signing.pub.pem` | Public key for the manifest signature |
 
 ## Workflows
 
@@ -99,7 +124,8 @@ SGDK resource tools need a Java runtime. `temurin-jre` under `tools` supplies on
 | Build SGDK | Manual | Builds `libmd.a` and `libmd_debug.a` from a chosen SGDK repository and ref, optionally publishes on channel `fork` |
 | Track upstream | Daily, 05:17 UTC | Records new GBDK-2020, PVSnesLib, SGDK and Temurin JRE versions on channel `stable` |
 | Set channel | Manual | Moves one version between `candidate` and `stable` |
-| Check | Push, pull request | Verifies that `toolchains.json` matches its inputs; lints scripts |
+| Sign manifest | Push to `main` that changes the manifest, its inputs or `keys/` | Regenerates and signs the manifest |
+| Check | Push, pull request | Verifies that `toolchains.json` matches its inputs and that the signed manifest verifies; lints scripts |
 
 Build SGDK reads repository variables `SGDK_FORK_REPOSITORY` and `SGDK_FORK_REF` when its inputs are empty.
 

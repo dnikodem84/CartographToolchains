@@ -1,0 +1,51 @@
+name: Sign manifest
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - toolchains.json
+      - keys/**
+      - published/**
+      - sdks/**
+      - tools/**
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: manifest
+  cancel-in-progress: false
+
+jobs:
+  sign:
+    name: Sign manifest
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Regenerate and sign
+        env:
+          MANIFEST_SIGNING_KEY: ${{ secrets.MANIFEST_SIGNING_KEY }}
+        run: |
+          python3 scripts/make_manifest.py
+          python3 scripts/sign_manifest.py
+
+      - name: Commit manifest
+        run: |
+          if [ -z "$(git status --porcelain)" ]; then
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add toolchains.json
+          if [ -f toolchains.signed.json ]; then
+            git add toolchains.signed.json
+          fi
+          git commit --message "Sign manifest"
+          git push

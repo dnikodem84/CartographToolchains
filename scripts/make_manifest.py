@@ -56,11 +56,26 @@ def collect_sdks():
     return sdks
 
 
+def next_serial(destination, content):
+    if not destination.exists():
+        return 1
+    previous = json.loads(destination.read_text())
+    serial = previous.pop("serial", None)
+    if serial is None:
+        return 1
+    if previous == content:
+        return serial
+    return serial + 1
+
+
 def main():
-    manifest = {"format": MANIFEST_FORMAT, "tools": collect_tools(), "sdks": collect_sdks()}
+    content = {"format": MANIFEST_FORMAT, "tools": collect_tools(), "sdks": collect_sdks()}
     destination = REPOSITORY_ROOT / "toolchains.json"
+    manifest = {"format": MANIFEST_FORMAT, "serial": next_serial(destination, content)}
+    manifest["tools"] = content["tools"]
+    manifest["sdks"] = content["sdks"]
     destination.write_text(json.dumps(manifest, indent=2) + "\n")
-    print(f"Wrote {destination.name}: {len(manifest['tools'])} tools, {len(manifest['sdks'])} sdks")
+    print(f"Wrote {destination.name}: serial {manifest['serial']}, {len(manifest['tools'])} tools, {len(manifest['sdks'])} sdks")
 
 
 if __name__ == "__main__":
