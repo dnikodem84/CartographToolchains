@@ -1,0 +1,53 @@
+{
+  "id": "devkitsms",
+  "version": "2026.12.24",
+  "revision": 2,
+  "channel": "stable",
+  "upstream": "https://github.com/sverx/devkitSMS/archive/57927e3a60211c3aedf7075f6f2a0553638f70cb.tar.gz",
+  "sources": [
+    {
+      "name": "devkitSMS",
+      "version": "commit 57927e3a60211c3aedf7075f6f2a0553638f70cb",
+      "licence": "Unlicense (tools, SMSlib, SGlib, PSGlib, MBMlib); GPL-2.0-or-later with linking exception (crt0)",
+      "url": "https://github.com/sverx/devkitSMS/archive/57927e3a60211c3aedf7075f6f2a0553638f70cb.tar.gz",
+      "sha256": "c3f39071c32991166cba3b8b2f373a0a81b28cb61baab24d0fcc5a2cf3a91015"
+    }
+  ],
+  "files": [
+    {
+      "platform": "darwin-arm64",
+      "url": "https://github.com/dnikodem84/CartographToolchains/releases/download/devkitsms-2026.12.24-2/devkitsms-2026.12.24-darwin-arm64.tar.gz",
+      "size": 190636,
+      "sha256": "3c45b098b5f6234ac5d6c014f563d225c04a04f0e19b1bf0dcb690e437554e8f",
+      "strip": 1
+    },
+    {
+      "platform": "darwin-x64",
+      "url": "https://github.com/dnikodem84/CartographToolchains/releases/download/devkitsms-2026.12.24-2/devkitsms-2026.12.24-darwin-x64.tar.gz",
+      "size": 186688,
+      "sha256": "193598e5239243dadfb1f539ec2deb01728d480abead4ffe4eecb8dce6a082fc",
+      "strip": 1
+    },
+    {
+      "platform": "linux-x64",
+      "url": "https://github.com/dnikodem84/CartographToolchains/releases/download/devkitsms-2026.12.24-2/devkitsms-2026.12.24-linux-x64.tar.gz",
+      "size": 190042,
+      "sha256": "2a35875996eb04a841d2ba46667302c59b37b6da56b68869e50b0c1f587d93a2",
+      "strip": 1
+    },
+    {
+      "platform": "linux-arm64",
+      "url": "https://github.com/dnikodem84/CartographToolchains/releases/download/devkitsms-2026.12.24-2/devkitsms-2026.12.24-linux-arm64.tar.gz",
+      "size": 192068,
+      "sha256": "c86f615c8020cdc1dbaa2e7062cdac9bd9928bb893e9a760d204f541dff97f4a",
+      "strip": 1
+    },
+    {
+      "platform": "win32-x64",
+      "url": "https://github.com/dnikodem84/CartographToolchains/releases/download/devkitsms-2026.12.24-2/devkitsms-2026.12.24-win32-x64.tar.gz",
+      "size": 185460,
+      "sha256": "2a5590c83df080aafea1043f7287be0f82847a019ffad8ed09ac8f957285168c",
+      "strip": 1
+    }
+  ]
+}
