@@ -1,6 +1,6 @@
 {
   "format": 1,
-  "serial": 1,
+  "serial": 2,
   "tools": [
     {
       "id": "busybox",
@@ -68,6 +68,12 @@
       "revision": 2,
       "upstream": "https://github.com/sverx/devkitSMS/archive/57927e3a60211c3aedf7075f6f2a0553638f70cb.tar.gz",
       "channel": "stable",
+      "needs": [
+        {
+          "id": "sdcc",
+          "version": "4.6.0"
+        }
+      ],
       "files": [
         {
           "platform": "darwin-arm64",
@@ -112,6 +118,22 @@
       "revision": 1,
       "upstream": "https://github.com/Optiroc/libSFX/archive/61b3ea97e398333c1b7a6f62a53f1112fdfb6070.tar.gz",
       "channel": "stable",
+      "needs": [
+        {
+          "id": "make",
+          "version": "4.4.1",
+          "platforms": [
+            "win32-x64"
+          ]
+        },
+        {
+          "id": "busybox",
+          "version": "FRP-6354",
+          "platforms": [
+            "win32-x64"
+          ]
+        }
+      ],
       "files": [
         {
           "platform": "darwin-arm64",
@@ -404,6 +426,28 @@
       "version": "2.12-d90736f",
       "channel": "fork",
       "source": "https://github.com/dnikodem84/SGDK/tree/d90736f025d9e1e5dac280d3a602796562821546",
+      "needs": [
+        {
+          "id": "m68k-elf-gcc",
+          "version": "13.2.0",
+          "platforms": [
+            "darwin-arm64",
+            "darwin-x64",
+            "linux-x64",
+            "linux-arm64"
+          ]
+        },
+        {
+          "id": "sgdk-tools",
+          "version": "2.11",
+          "platforms": [
+            "darwin-arm64",
+            "darwin-x64",
+            "linux-x64",
+            "linux-arm64"
+          ]
+        }
+      ],
       "files": [
         {
           "platform": "darwin-arm64",
@@ -446,6 +490,28 @@
       "id": "sgdk",
       "version": "2.11",
       "channel": "stable",
+      "needs": [
+        {
+          "id": "m68k-elf-gcc",
+          "version": "13.2.0",
+          "platforms": [
+            "darwin-arm64",
+            "darwin-x64",
+            "linux-x64",
+            "linux-arm64"
+          ]
+        },
+        {
+          "id": "sgdk-tools",
+          "version": "2.11",
+          "platforms": [
+            "darwin-arm64",
+            "darwin-x64",
+            "linux-x64",
+            "linux-arm64"
+          ]
+        }
+      ],
       "files": [
         {
           "platform": "darwin-arm64",

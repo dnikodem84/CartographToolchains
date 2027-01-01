@@ -5,6 +5,10 @@
     {
       "version": "2026.07.04",
       "revision": 1,
+      "needs": [
+        { "id": "make", "version": "4.4.1", "platforms": ["win32-x64"] },
+        { "id": "busybox", "version": "FRP-6354", "platforms": ["win32-x64"] }
+      ],
       "sources": [
         {
           "name": "libSFX",

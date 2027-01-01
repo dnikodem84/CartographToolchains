@@ -11,6 +11,45 @@ def version_key(version):
     return [int(part) for part in re.findall(r"\d+", version)]
 
 
+PLATFORMS = ("darwin-arm64", "darwin-x64", "linux-x64", "linux-arm64", "win32-x64")
+
+
+def recipe_needs(identifier, version):
+    path = REPOSITORY_ROOT / "recipes" / identifier / "versions.json"
+    if not path.exists():
+        return None
+    for entry in json.loads(path.read_text())["versions"]:
+        if entry["version"] == version:
+            return entry.get("needs")
+    return None
+
+
+def with_needs(entry, needs, files):
+    if needs:
+        entry["needs"] = needs
+    entry["files"] = files
+    return entry
+
+
+def check_needs(entries):
+    versions = {}
+    for entry in entries:
+        versions.setdefault(entry["id"], set()).add(entry["version"])
+    for entry in entries:
+        for need in entry.get("needs", []):
+            label = f"{entry['id']} {entry['version']}: need {need.get('id')}"
+            if need.get("id") not in versions:
+                raise SystemExit(f"{label} not in manifest.")
+            if "version" in need and need["version"] not in versions[need["id"]]:
+                raise SystemExit(f"{label} {need['version']} not in manifest.")
+            for platform in need.get("platforms", []):
+                if platform not in PLATFORMS:
+                    raise SystemExit(f"{label}: platform {platform} not known.")
+            unknown = set(need) - {"id", "version", "platforms"}
+            if unknown:
+                raise SystemExit(f"{label}: field {sorted(unknown)[0]} not known.")
+
+
 def collect_tools():
     latest = {}
     for path in sorted((REPOSITORY_ROOT / "published").glob("*.json")):
@@ -20,24 +59,22 @@ def collect_tools():
             latest[key] = record
     tools = []
     for record in latest.values():
-        tools.append({
+        tools.append(with_needs({
             "id": record["id"],
             "version": record["version"],
             "revision": record["revision"],
             "upstream": record["upstream"],
             "channel": record["channel"],
-            "files": record["files"],
-        })
+        }, recipe_needs(record["id"], record["version"]), record["files"]))
     for path in sorted((REPOSITORY_ROOT / "tools").glob("*.json")):
         definition = json.loads(path.read_text())
         for entry in definition["versions"]:
-            tools.append({
+            tools.append(with_needs({
                 "id": definition["id"],
                 "version": entry["version"],
                 "upstream": definition["upstream"],
                 "channel": entry["channel"],
-                "files": entry["files"],
-            })
+            }, entry.get("needs", definition.get("needs")), entry["files"]))
     tools.sort(key=lambda tool: (tool["id"], [-part for part in version_key(tool["version"])]))
     return tools
 
@@ -51,8 +88,7 @@ def collect_sdks():
             sdk = {"id": definition["id"], "version": entry["version"], "channel": entry["channel"]}
             if "source" in entry:
                 sdk["source"] = entry["source"]
-            sdk["files"] = entry["files"]
-            sdks.append(sdk)
+            sdks.append(with_needs(sdk, entry.get("needs", definition.get("needs")), entry["files"]))
     return sdks
 
 
@@ -70,6 +106,7 @@ def next_serial(destination, content):
 
 def main():
     content = {"format": MANIFEST_FORMAT, "tools": collect_tools(), "sdks": collect_sdks()}
+    check_needs(content["tools"] + content["sdks"])
     destination = REPOSITORY_ROOT / "toolchains.json"
     manifest = {"format": MANIFEST_FORMAT, "serial": next_serial(destination, content)}
     manifest["tools"] = content["tools"]

@@ -33,6 +33,7 @@ Each binary covers a platform that the SDK's own project does not publish. SDK r
 | `upstream` | Tools built here: address of the main source archive. Tools listed by upstream address: address of the upstream project. |
 | `source` | SDK entries built here: address of the source commit |
 | `strip` | Leading path components to drop when unpacking |
+| `needs` | Optional. Other entries this one needs: `id`, optional `version` (absent: any version), optional `platforms` (absent: every platform) |
 
 Archives are `.tar.gz` or `.zip`. Each unpacks into one top folder. Tool archives hold programs under `bin/`.
 
@@ -55,6 +56,8 @@ Public key: `keys/manifest-signing.pub.pem`. Private key: Actions secret `MANIFE
 Check a signature: `python3 scripts/sign_manifest.py --verify`.
 
 The signature covers the path from this repository to the reader. It does not cover a change to the workflows on `main`: a workflow holds the key.
+
+`needs` is declared per version in `recipes/<id>/versions.json`, or per version or per file in `sdks/<id>.json` and `tools/<id>.json`. The manifest script rejects a need that names an id, version or platform the manifest does not hold. Versions recorded by Track upstream carry no `needs`.
 
 ## Tools
 

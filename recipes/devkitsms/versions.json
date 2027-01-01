@@ -5,6 +5,9 @@
     {
       "version": "2026.12.24",
       "revision": 2,
+      "needs": [
+        { "id": "sdcc", "version": "4.6.0" }
+      ],
       "sources": [
         {
           "name": "devkitSMS",

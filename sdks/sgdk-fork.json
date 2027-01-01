@@ -1,5 +1,27 @@
 {
   "id": "sgdk",
+  "needs": [
+    {
+      "id": "m68k-elf-gcc",
+      "version": "13.2.0",
+      "platforms": [
+        "darwin-arm64",
+        "darwin-x64",
+        "linux-x64",
+        "linux-arm64"
+      ]
+    },
+    {
+      "id": "sgdk-tools",
+      "version": "2.11",
+      "platforms": [
+        "darwin-arm64",
+        "darwin-x64",
+        "linux-x64",
+        "linux-arm64"
+      ]
+    }
+  ],
   "versions": [
     {
       "version": "2.12-d90736f",
