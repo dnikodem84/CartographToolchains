@@ -57,7 +57,7 @@ cc65 reads its libraries, headers and linker configurations from `CC65_HOME`. Se
 
 SDCC is built with ports `z80` and `sm83` only. Simulators, debugger and non-free libraries are left out. SDCC finds its headers and libraries relative to `bin/`.
 
-devkitSMS has no release tag newer than v1.2 (2022). The recipe pins one commit; the version is the commit date. Libraries `crt0`, `SMSlib`, `SGlib`, `PSGlib` and `MBMlib` are rebuilt from source with `sdcc` from `toolchains.json`. Upstream's prebuilt libraries do not link with SDCC 4.6.0. `assets2banks.py` needs Python 3.
+devkitSMS has no release tag newer than v1.2 (2022). The recipe pins one commit; the version is the commit date. Libraries `crt0`, `SMSlib`, `SGlib`, `PSGlib` and `MBMlib` are rebuilt from source with `sdcc` from `toolchains.json`. Upstream's prebuilt libraries do not link with SDCC 4.6.0. `assets2banks.py` needs Python 3. One patch makes `folder2c` test for regular files with `stat()`; MinGW's `struct dirent` has no `d_type`.
 
 libSFX has no release tag. The recipe pins one commit; the version is the commit date. Each program is built from the commit that libSFX pins as a submodule. `ca65` and `ld65` come from cc65 commit `cc3c40c`, not from cc65 2.19. One patch changes `libSFX.make` to read programs from `bin/`. Projects need GNU `make`.
 

@@ -44,6 +44,10 @@ for archive in "${sources_directory}"/*.tar.gz; do
   tar -xzf "${archive}" -C "${source_directory}" --strip-components=1
 done
 
+for patch_file in "${recipe_directory}/patches/${version}"/*.patch; do
+  patch -p1 -d "${source_directory}" < "${patch_file}"
+done
+
 tools_directory="${source_directory}/tools"
 for tool in makesms makecvmc legacy/ihx2sms legacy/folder2c; do
   name="$(basename "${tool}")"
@@ -87,6 +91,7 @@ cp "${source_directory}/SMSlib/LICENSE" "${licence_directory}/UNLICENSE.txt"
 build_record_directory="${package_directory}/share/cartograph-toolchains/devkitsms"
 mkdir -p "${build_record_directory}"
 cp "${recipe_directory}/versions.json" "${recipe_directory}/build.sh" "${build_record_directory}/"
+cp -R "${recipe_directory}/patches/${version}" "${build_record_directory}/patches"
 
 archive_path="${output_directory}/${package_name}-${platform}.tar.gz"
 COPYFILE_DISABLE=1 tar -czf "${archive_path}" -C "${work_directory}" "${package_name}"
